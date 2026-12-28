@@ -1,8 +1,8 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { INTRO_EVENT, introIsDone } from '../lib/intro'
-import { CountUp } from './CountUp'
 import { HeroField } from './HeroField'
+import { HeroPlanet } from './HeroPlanet'
 import { Magnetic } from './Magnetic'
 import { MarsBackdrop } from './MarsBackdrop'
 
@@ -11,6 +11,8 @@ const lines = [
   ['держат', 'нагрузку', 'и'],
   ['выглядят', 'точно.'],
 ]
+
+const facts = ['Веб', 'iOS', 'Android', 'CRM']
 
 export function Hero() {
   const reduce = useReducedMotion()
@@ -30,12 +32,12 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100dvh] overflow-hidden pt-24"
+      className="relative min-h-[100dvh] overflow-hidden pt-28"
       onPointerMove={(event) => {
         if (reduce || event.pointerType !== 'mouse') return
         const rect = event.currentTarget.getBoundingClientRect()
-        px.set(((event.clientX - rect.left) / rect.width - 0.5) * 16)
-        py.set(((event.clientY - rect.top) / rect.height - 0.5) * 12)
+        px.set(((event.clientX - rect.left) / rect.width - 0.5) * 12)
+        py.set(((event.clientY - rect.top) / rect.height - 0.5) * 8)
       }}
       onPointerLeave={() => {
         px.set(0)
@@ -44,9 +46,12 @@ export function Hero() {
     >
       <MarsBackdrop />
       <HeroField />
+      <div className="pointer-events-none absolute right-[-22%] top-[5.6rem] z-0 h-[168px] w-[168px] opacity-90 sm:right-[-6%] sm:top-28 sm:h-[280px] sm:w-[280px] lg:right-[-1%] lg:top-1/2 lg:h-[500px] lg:w-[500px] lg:-translate-y-[46%] lg:opacity-100">
+        <HeroPlanet />
+      </div>
       <motion.div
         style={reduce ? undefined : { x, y }}
-        className="relative mx-auto flex min-h-[calc(100dvh-6rem)] max-w-[1120px] flex-col justify-end px-5 pb-10 pt-8 sm:px-8 sm:pb-12"
+        className="relative z-10 mx-auto flex min-h-[calc(100dvh-7rem)] max-w-[1180px] flex-col justify-end px-5 pb-12 pt-10 sm:px-8"
       >
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -57,7 +62,10 @@ export function Hero() {
           Студия веб и мобильных продуктов · Москва
         </motion.p>
 
-        <h1 aria-label="Продукты, которые держат нагрузку и выглядят точно." className="max-w-5xl font-display text-display-xl font-medium text-sand">
+        <h1
+          aria-label="Продукты, которые держат нагрузку и выглядят точно."
+          className="max-w-none font-display text-display-xl font-medium text-sand lg:max-w-[46rem]"
+        >
           {lines.map((line, lineIndex) => (
             <span key={line.join(' ')} className="block overflow-hidden pb-1">
               {line.map((word, wordIndex) => (
@@ -107,29 +115,19 @@ export function Hero() {
           </Magnetic>
         </motion.div>
 
-        <motion.dl
+        <motion.ul
           initial={reduce ? false : { opacity: 0 }}
           animate={ready ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: reduce ? 0 : 0.7, duration: reduce ? 0.01 : 0.45 }}
-          className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8"
+          className="mt-8 flex max-w-xl flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/10 pt-5 text-sm text-sand-muted"
         >
-          <div>
-            <dt className="font-display text-2xl font-medium text-sand">
-              <CountUp value={10} suffix="+" />
-            </dt>
-            <dd className="mt-1 text-sm text-sand-dim">лет опыта</dd>
-          </div>
-          <div>
-            <dt className="font-display text-2xl font-medium text-sand">
-              <CountUp value={40} suffix="+" />
-            </dt>
-            <dd className="mt-1 text-sm text-sand-dim">проектов</dd>
-          </div>
-          <div>
-            <dt className="font-display text-2xl font-medium text-sand">Web+</dt>
-            <dd className="mt-1 text-sm text-sand-dim">iOS и Android</dd>
-          </div>
-        </motion.dl>
+          {facts.map((fact, index) => (
+            <li key={fact} className="flex items-center gap-3">
+              {index > 0 && <span className="text-sand-dim" aria-hidden>·</span>}
+              <span>{fact}</span>
+            </li>
+          ))}
+        </motion.ul>
       </motion.div>
     </section>
   )

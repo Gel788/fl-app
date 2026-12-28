@@ -35,7 +35,7 @@ export function SmoothScroll() {
       const target = document.querySelector(id)
       if (!target) return
       event.preventDefault()
-      lenis.scrollTo(target as HTMLElement, { offset: -72 })
+      lenis.scrollTo(target as HTMLElement, { offset: -96 })
       history.pushState(null, '', id)
     }
     document.addEventListener('click', onClick)

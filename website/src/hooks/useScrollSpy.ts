@@ -4,7 +4,7 @@ const SECTION_IDS = ['services', 'process', 'cases', 'reviews', 'contact'] as co
 
 export type ScrollSpySection = (typeof SECTION_IDS)[number] | null
 
-const HEADER_OFFSET = 188
+const HEADER_OFFSET = 128
 
 export function useScrollSpy(): ScrollSpySection {
   const [active, setActive] = useState<ScrollSpySection>(null)

@@ -18,7 +18,7 @@
   }
 
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6.5rem;
     color-scheme: dark;
   }
 
@@ -64,6 +64,121 @@
   }
   .btn-ghost {
     @apply inline-flex h-12 items-center justify-center rounded-full border border-white/10 px-6 text-sm font-medium text-sand transition duration-200 hover:border-white/30 hover:bg-white/5 active:scale-[0.98];
+  }
+  .glass-pill {
+    position: relative;
+    border-radius: 999px;
+    background: rgb(9 9 11 / 0.58);
+    box-shadow:
+      0 18px 50px -28px rgb(0 0 0 / 0.85),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(18px);
+  }
+  .glass-pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.06) 42%, rgb(255 255 255 / 0.28));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .roll-label {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    height: 1.15em;
+    line-height: 1.15em;
+    vertical-align: bottom;
+  }
+  .roll-label span {
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  a:hover .roll-label span {
+    transform: translateY(-100%);
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #3dcc7a;
+    box-shadow: 0 0 0 0 rgb(61 204 122 / 0.55);
+    animation: status-pulse 1.8s ease-out infinite;
+  }
+  .header-cta {
+    position: relative;
+    display: inline-flex;
+    height: 40px;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    padding: 0 16px;
+    color: #09090b;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fafafa;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 24px rgb(255 255 255 / 0.08);
+  }
+  .header-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 0.95) 48%, transparent 72%);
+    transform: translateX(-120%);
+    animation: cta-shine 2.8s ease-in-out infinite;
+  }
+  .header-cta span {
+    position: relative;
+    z-index: 1;
+  }
+  .aurora {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(42px);
+    pointer-events: none;
+  }
+  .aurora-a {
+    inset: 18% 12% auto auto;
+    width: 58%;
+    height: 46%;
+    background: rgb(255 255 255 / 0.16);
+  }
+  .aurora-b {
+    inset: auto auto 16% 18%;
+    width: 46%;
+    height: 38%;
+    background: rgb(196 168 140 / 0.16);
+  }
+  .planet-fallback {
+    position: relative;
+    height: 100%;
+    width: 100%;
+  }
+  .planet-core {
+    position: absolute;
+    inset: 16%;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 30% 26%, rgb(255 255 255 / 0.8), transparent 22%),
+      radial-gradient(circle at 68% 70%, rgb(8 8 9 / 0.95), transparent 48%),
+      radial-gradient(circle at 46% 42%, #8a8176, #2a2724 58%, #09090b 100%);
+    box-shadow:
+      inset -18px -22px 40px rgb(0 0 0 / 0.55),
+      0 0 90px rgb(255 255 255 / 0.1);
+  }
+  .planet-ring {
+    position: absolute;
+    inset: 28% 8%;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 999px;
+    transform: rotate(-18deg);
   }
   .field-underline,
   .field-box,
@@ -118,12 +233,36 @@
   }
 }
 
+@keyframes status-pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgb(61 204 122 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(61 204 122 / 0);
+  }
+}
+
+@keyframes cta-shine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .status-dot,
+  .header-cta::before {
     animation: none;
   }
   .cursor-dot,
   .cursor-ring {
     display: none;
+  }
+  a:hover .roll-label span {
+    transform: none;
   }
 }
