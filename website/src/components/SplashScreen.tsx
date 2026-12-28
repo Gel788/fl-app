@@ -1,55 +1,82 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useState } from 'react'
-import { BRAND, BRAND_TAGLINE } from '../site'
+import { INTRO_KEY, markIntroDone } from '../lib/intro'
+import { BRAND } from '../site'
+
+const letters = BRAND.split('')
 
 export function SplashScreen() {
   const reduce = useReducedMotion()
-  const [enabled, setEnabled] = useState<boolean | null>(null)
-  const [visible, setVisible] = useState(true)
+  const [phase, setPhase] = useState<'boot' | 'show' | 'done'>('boot')
 
   useEffect(() => {
-    const skip = new URLSearchParams(window.location.search).get('nosplash') === '1'
-    setEnabled(!skip)
-  }, [])
-
-  useEffect(() => {
-    if (enabled !== true) return
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = ''
+    const skipQuery = new URLSearchParams(window.location.search).get('nosplash') === '1'
+    let seen = false
+    try {
+      seen = sessionStorage.getItem(INTRO_KEY) === '1'
+    } catch {
+      seen = false
     }
-  }, [enabled])
+    if (skipQuery || seen || reduce) {
+      setPhase('done')
+      markIntroDone()
+      return
+    }
+    setPhase('show')
+    document.body.style.overflow = 'hidden'
+    const id = window.setTimeout(() => setPhase('done'), 1200)
+    return () => window.clearTimeout(id)
+  }, [reduce])
 
-  const dismiss = useCallback(() => setVisible(false), [])
+  const dismiss = useCallback(() => setPhase('done'), [])
 
   useEffect(() => {
-    if (enabled !== true || !visible) return
-    const id = window.setTimeout(dismiss, reduce ? 200 : 700)
-    return () => window.clearTimeout(id)
-  }, [enabled, visible, reduce, dismiss])
-
-  if (enabled !== true) return null
+    if (phase !== 'done') return
+    document.body.style.overflow = ''
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1')
+    } catch {
+      /* ignore */
+    }
+    markIntroDone()
+  }, [phase])
 
   return (
-    <AnimatePresence mode="wait" onExitComplete={() => setEnabled(false)}>
-      {visible && (
-        <motion.div
+    <AnimatePresence>
+      {phase === 'show' && (
+        <motion.button
+          type="button"
           key="splash"
-          role="status"
-          aria-label="Загрузка"
-          className="fixed inset-0 z-[500] flex items-center justify-center bg-base"
+          aria-label="Пропустить заставку"
+          className="fixed inset-0 z-[500] flex cursor-pointer items-center justify-center bg-base"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0.15 : 0.45 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          onClick={dismiss}
         >
-          <img src="/brand/mars.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" />
-          <div className="absolute inset-0 bg-base/70" />
-          <div className="relative text-center">
-            <img src="/favicon.svg" alt="" className="mx-auto h-16 w-16 rounded-2xl" />
-            <p className="mt-6 font-display text-4xl font-semibold text-sand">{BRAND}</p>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.35em] text-copper-glow">{BRAND_TAGLINE}</p>
+          <div className="text-center">
+            <div className="flex justify-center overflow-hidden">
+              {letters.map((letter, i) => (
+                <motion.span
+                  key={`${letter}-${i}`}
+                  className="font-display text-5xl font-medium tracking-tight text-sand sm:text-6xl"
+                  initial={{ y: '110%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ delay: 0.07 * i, duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {letter}
+                </motion.span>
+              ))}
+            </div>
+            <motion.span
+              className="mx-auto mt-5 block h-px bg-white/70"
+              initial={{ width: 0 }}
+              animate={{ width: 72 }}
+              transition={{ delay: 0.42, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <p className="mt-5 text-xs text-sand-dim">Нажмите, чтобы пропустить</p>
           </div>
-        </motion.div>
+        </motion.button>
       )}
     </AnimatePresence>
   )

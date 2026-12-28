@@ -1,6 +1,8 @@
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { TechMarquee } from './components/TechMarquee'
+import { ClientMarquee } from './components/ClientMarquee'
+import { Cursor } from './components/Cursor'
+import { SmoothScroll } from './components/SmoothScroll'
 import { Services } from './components/Services'
 import { Process } from './components/Process'
 import { Cases } from './components/Cases'
@@ -15,6 +17,8 @@ import { SplashScreen } from './components/SplashScreen'
 export default function App() {
   return (
     <div className="relative min-h-screen">
+      <SmoothScroll />
+      <Cursor />
       <SplashScreen />
       <a
         href="#main"
@@ -28,7 +32,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <ScrollSection>
-          <TechMarquee />
+          <ClientMarquee />
         </ScrollSection>
         <ScrollSection>
           <Services />
