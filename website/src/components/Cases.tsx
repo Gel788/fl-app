@@ -4,12 +4,21 @@ import { caseFilters, caseStudies, type CaseCategory, type CaseStudy } from '../
 import { assetUrl } from '../lib/assetUrl'
 import { CaseDetailModal } from './CaseDetailModal'
 
+const tones = [
+  'from-zinc-800 via-zinc-900 to-black',
+  'from-neutral-800 via-stone-900 to-black',
+  'from-slate-800 via-zinc-900 to-black',
+  'from-zinc-700 via-neutral-900 to-black',
+]
+
 function Cover({ c, eager }: { c: CaseStudy; eager?: boolean }) {
   const [failed, setFailed] = useState(false)
-  if (failed) {
+  const typographic = failed || c.cover.endsWith('.svg')
+  if (typographic) {
+    const tone = tones[c.title.length % tones.length]
     return (
-      <div className="flex h-full w-full items-end bg-base-lift p-6">
-        <p className="font-display text-2xl text-sand">{c.title}</p>
+      <div className={`flex h-full w-full flex-col justify-end bg-gradient-to-br ${tone} p-6`}>
+        <p className="font-display text-2xl font-medium leading-tight text-white">{c.title}</p>
       </div>
     )
   }
@@ -17,7 +26,7 @@ function Cover({ c, eager }: { c: CaseStudy; eager?: boolean }) {
     <img
       src={assetUrl(c.cover)}
       alt=""
-      className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+      className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.03]"
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onError={() => setFailed(true)}
@@ -41,35 +50,21 @@ function CaseCard({
   return (
     <motion.button
       type="button"
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: reduce ? 0 : 0.03 * index, duration: reduce ? 0.01 : 0.45 }}
+      transition={{ delay: reduce ? 0 : Math.min(index, 8) * 0.03, duration: reduce ? 0.01 : 0.4 }}
       onClick={() => onOpenDetail(c)}
       aria-label={`Подробнее: ${c.title}`}
-      className="group flex w-full flex-col overflow-hidden border border-base-line bg-base p-0 text-left transition hover:border-copper/40 hover:shadow-copper"
+      className="group flex w-full flex-col overflow-hidden rounded-[20px] border border-white/10 bg-base-card text-left transition duration-300 hover:border-white/20"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-base-lift">
         <Cover c={c} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base via-base/15 to-transparent" />
-        {c.logo && (
-          <img
-            src={assetUrl(c.logo)}
-            alt=""
-            className="pointer-events-none absolute left-4 top-4 h-8 max-w-[140px] object-contain object-left drop-shadow-md"
-            loading="lazy"
-          />
-        )}
-        <span className="pointer-events-none absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.28em] text-copper-glow">
-          {c.tag}
-        </span>
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-2xl font-semibold text-sand">{c.title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-sand-muted">{c.desc}</p>
-        <span className="mt-6 inline-flex items-center gap-2 text-sm text-sand-dim group-hover:text-copper-glow">
-          Подробнее
-          <span aria-hidden>↗</span>
-        </span>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-xs text-sand-dim">{c.tag}</p>
+        {!c.cover.endsWith('.svg') && <h3 className="mt-2 text-lg font-semibold text-sand">{c.title}</h3>}
+        {c.cover.endsWith('.svg') && <h3 className="sr-only">{c.title}</h3>}
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-sand-muted">{c.desc}</p>
       </div>
     </motion.button>
   )
@@ -92,25 +87,17 @@ export function Cases() {
   )
 
   return (
-    <section id="cases" ref={ref} className="relative scroll-mt-24 py-24 sm:py-32">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}}>
-            <p className="font-mono text-xs uppercase tracking-[0.32em] text-copper">Кейсы</p>
-            <h2 className="mt-5 font-display text-display-lg font-semibold text-sand">
-              Работы студии
-              <span className="block text-sand-muted">стоматология, HoReCa, бьюти, маркет и продукты</span>
-            </h2>
-            <p className="mt-4 max-w-xl text-sm text-sand-muted sm:text-[16px]">
-              Описания собраны по материалам портфолио и публичным репозиториям. Где есть живой сайт — стоит ссылка.
-            </p>
-          </motion.div>
-          <a href="#contact" className="btn-ghost w-fit">
-            Запросить оценку
-          </a>
+    <section id="cases" ref={ref} className="relative scroll-mt-24 py-20 sm:py-28">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <p className="text-sm text-sand-muted">Кейсы</p>
+          <h2 className="mt-3 font-display text-display-lg font-medium text-sand">Работы студии</h2>
+          <p className="mt-4 text-sm leading-relaxed text-sand-muted sm:text-[16px]">
+            Стоматология, недвижимость, HoReCa, бьюти и продуктовые системы. Где есть живой сайт — ссылка внутри кейса.
+          </p>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Фильтр кейсов">
+        <div className="mt-8 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Фильтр кейсов">
           {caseFilters.map((f) => {
             const active = filter === f.id
             return (
@@ -120,10 +107,8 @@ export function Cases() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(f.id)}
-                className={`border px-4 py-2 text-sm transition ${
-                  active
-                    ? 'border-copper bg-copper text-fg'
-                    : 'border-base-line text-sand-muted hover:border-copper/40 hover:text-sand'
+                className={`shrink-0 rounded-full px-4 py-2 text-sm transition ${
+                  active ? 'bg-white text-fg' : 'border border-white/10 text-sand-muted hover:text-sand'
                 }`}
               >
                 {f.label}
@@ -132,24 +117,15 @@ export function Cases() {
           })}
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((c, i) => (
-            <CaseCard
-              key={c.id}
-              c={c}
-              index={i}
-              inView={inView}
-              reduce={reduce}
-              onOpenDetail={openDetail}
-            />
+            <CaseCard key={c.id} c={c} index={i} inView={inView} reduce={reduce} onOpenDetail={openDetail} />
           ))}
         </div>
       </div>
 
       <AnimatePresence>
-        {activeCase && (
-          <CaseDetailModal key={activeCase.id} caseStudy={activeCase} onClose={() => setActiveCase(null)} />
-        )}
+        {activeCase && <CaseDetailModal key={activeCase.id} caseStudy={activeCase} onClose={() => setActiveCase(null)} />}
       </AnimatePresence>
     </section>
   )

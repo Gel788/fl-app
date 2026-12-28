@@ -14,7 +14,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden
-      className="fixed left-0 top-0 z-[60] h-[2px] w-full origin-left bg-gradient-to-r from-copper via-copper-glow to-copper"
+      className="fixed left-0 top-0 z-[60] h-px w-full origin-left bg-white/70"
       style={{ scaleX }}
     />
   )

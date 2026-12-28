@@ -14,9 +14,13 @@ export default {
           DEFAULT: 'rgb(var(--color-fg-rgb) / <alpha-value>)',
         },
         copper: {
-          DEFAULT: 'rgb(var(--color-copper-rgb) / <alpha-value>)',
-          dim: 'rgb(var(--color-copper-dim-rgb) / <alpha-value>)',
-          glow: 'rgb(var(--color-copper-glow-rgb) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
+          dim: 'rgb(var(--color-accent-dim-rgb) / <alpha-value>)',
+          glow: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
+        },
+        accent: {
+          DEFAULT: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
+          dim: 'rgb(var(--color-accent-dim-rgb) / <alpha-value>)',
         },
         sand: {
           DEFAULT: 'rgb(var(--color-sand-rgb) / <alpha-value>)',
@@ -25,22 +29,26 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Fraunces"', 'Georgia', 'serif'],
+        display: ['"Unbounded"', '"Manrope"', 'system-ui', 'sans-serif'],
         sans: ['"Manrope"', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        mono: ['"Manrope"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'display-xl': ['clamp(2.8rem, 6.4vw + 1rem, 6.1rem)', { lineHeight: '0.94', letterSpacing: '-0.035em' }],
-        'display-lg': ['clamp(2.05rem, 3.1vw + 1rem, 3.4rem)', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
+        'display-xl': ['clamp(2.75rem, 5.4vw + 1rem, 5.75rem)', { lineHeight: '0.96', letterSpacing: '-0.045em' }],
+        'display-lg': ['clamp(2rem, 2.4vw + 1rem, 3.25rem)', { lineHeight: '1.08', letterSpacing: '-0.04em' }],
+      },
+      borderRadius: {
+        card: '20px',
+      },
+      boxShadow: {
+        card: '0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 60px -32px rgb(0 0 0 / 0.8)',
+        copper: '0 0 0 1px rgb(255 255 255 / 0.08)',
       },
       backgroundImage: {
         noise:
           "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
         'grid-fine':
-          'linear-gradient(to right, rgb(var(--grid-line-rgb) / 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--grid-line-rgb) / 0.1) 1px, transparent 1px)',
-      },
-      boxShadow: {
-        copper: '0 0 0 1px rgb(var(--color-copper-rgb) / 0.18), 0 30px 80px -32px rgb(0 0 0 / 0.75)',
+          'linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px)',
       },
     },
   },

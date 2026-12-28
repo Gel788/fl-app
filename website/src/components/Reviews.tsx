@@ -46,34 +46,25 @@ export function Reviews() {
   const reduce = useReducedMotion()
 
   return (
-    <section id="reviews" ref={ref} className="relative scroll-mt-24 border-y border-base-line bg-base-lift py-24 sm:py-32">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="max-w-3xl"
-        >
-          <p className="font-mono text-xs uppercase tracking-[0.32em] text-copper">Отзывы</p>
-          <h2 className="mt-4 font-display text-display-lg font-semibold text-sand">
-            Результаты проектов
-            <span className="block text-sand-muted">по материалам кейсов, без выдуманных цитат</span>
-          </h2>
+    <section id="reviews" ref={ref} className="relative scroll-mt-24 border-y border-white/10 py-20 sm:py-28">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} className="max-w-2xl">
+          <p className="text-sm text-sand-muted">Результаты</p>
+          <h2 className="mt-3 font-display text-display-lg font-medium text-sand">Цифры из материалов кейсов</h2>
         </motion.div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {outcomes.map((item, i) => (
             <motion.blockquote
               key={item.project}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: reduce ? 0 : 0.05 * i, duration: reduce ? 0.01 : 0.4 }}
-              className="flex h-full flex-col border border-base-line bg-base p-6"
+              transition={{ delay: reduce ? 0 : 0.04 * i, duration: reduce ? 0.01 : 0.4 }}
+              className="flex h-full flex-col rounded-[20px] border border-white/10 bg-base-card p-6"
             >
-              <p className="font-display text-xl text-copper-glow">{item.project}</p>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-sand-muted">{item.quote}</p>
-              <footer className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-sand-dim">
-                {item.source}
-              </footer>
+              <p className="font-display text-[16px] font-medium text-sand">{item.project}</p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-sand-muted">{item.quote}</p>
+              <footer className="mt-5 text-xs text-sand-dim">{item.source}</footer>
             </motion.blockquote>
           ))}
         </div>

@@ -146,7 +146,7 @@ export function CaseDetailModal({ caseStudy: c, onClose }: Props) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={reduce ? undefined : { opacity: 0, y: 16, scale: 0.99 }}
         transition={{ duration: reduce ? 0.01 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex max-h-[min(94dvh,920px)] w-full max-w-5xl flex-col overflow-hidden border border-base-line bg-base shadow-[0_0_0_1px_rgba(212,122,74,0.08),0_40px_100px_-24px_rgba(0,0,0,0.85)] sm:max-h-[min(92dvh,880px)] sm:rounded-sm"
+        className="relative flex max-h-[min(94dvh,920px)] w-full max-w-5xl flex-col overflow-hidden rounded-[20px] border border-white/10 bg-base shadow-2xl sm:max-h-[min(92dvh,880px)]"
         onClick={(e) => e.stopPropagation()}
       >
         <AnimatePresence mode="wait">
@@ -200,16 +200,14 @@ export function CaseDetailModal({ caseStudy: c, onClose }: Props) {
 
         <div className="flex-1 overflow-y-auto overscroll-contain">
           <div className="relative aspect-[21/9] min-h-[180px] w-full bg-base-lift sm:aspect-[24/9]">
-            <img
-              src={assetUrl(c.cover)}
-              alt=""
-              className="h-full w-full object-cover"
-              loading="eager"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base via-base/50 to-transparent" />
-            <div
-              className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${c.accent} opacity-35 mix-blend-screen`}
-            />
+            {c.cover.endsWith('.svg') ? (
+              <div className="flex h-full w-full flex-col justify-end bg-gradient-to-br from-zinc-800 to-black p-8">
+                <p className="text-sm text-white/50">{c.tag}</p>
+              </div>
+            ) : (
+              <img src={assetUrl(c.cover)} alt="" className="h-full w-full object-cover object-top" loading="eager" />
+            )}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
               {d?.role && (
                 <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-sand-dim">{d.role}</p>
@@ -297,7 +295,7 @@ export function CaseDetailModal({ caseStudy: c, onClose }: Props) {
                     href={c.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex w-full items-center justify-center border border-copper bg-copper py-3 text-xs font-semibold uppercase tracking-widest text-fg transition hover:bg-copper-glow sm:w-auto sm:px-6"
+                    className="btn-primary w-full sm:w-auto"
                   >
                     Открыть сайт
                   </a>
@@ -307,14 +305,14 @@ export function CaseDetailModal({ caseStudy: c, onClose }: Props) {
                     href={c.repo}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex w-full items-center justify-center border border-base-line py-3 text-xs font-semibold uppercase tracking-widest text-sand transition hover:border-copper hover:text-copper-glow sm:w-auto sm:px-6"
+                    className="btn-ghost w-full sm:w-auto"
                   >
                     Репозиторий
                   </a>
                 )}
                 <a
                   href="#contact"
-                  className="inline-flex w-full items-center justify-center border border-base-line py-3 text-xs font-semibold uppercase tracking-widest text-sand transition hover:border-copper hover:text-copper-glow sm:w-auto sm:px-6"
+                  className="btn-ghost w-full sm:w-auto"
                   onClick={onClose}
                 >
                   Похожий проект

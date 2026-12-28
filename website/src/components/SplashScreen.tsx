@@ -24,7 +24,7 @@ export function SplashScreen() {
 
   useEffect(() => {
     if (enabled !== true || !visible) return
-    const id = window.setTimeout(dismiss, reduce ? 280 : 1400)
+    const id = window.setTimeout(dismiss, reduce ? 200 : 700)
     return () => window.clearTimeout(id)
   }, [enabled, visible, reduce, dismiss])
 

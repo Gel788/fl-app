@@ -1,8 +1,7 @@
 import { LayoutGroup, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useScrollSpy, type ScrollSpySection } from '../hooks/useScrollSpy'
-import { BRAND, BRAND_TAGLINE } from '../site'
-import { ThemeToggle } from './ThemeToggle'
+import { BRAND } from '../site'
 
 const nav = [
   { href: '#services', label: 'Услуги', id: 'services' as const },
@@ -41,55 +40,46 @@ export function Header() {
 
   return (
     <motion.header
-      initial={{ y: -12, opacity: 0 }}
+      initial={{ y: -8, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || open ? 'border-base-line bg-base/90 backdrop-blur-md' : 'border-transparent bg-transparent'
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || open ? 'border-b border-white/10 bg-base/80 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-4 py-4 sm:px-8">
-        <a href="#main" className="group flex items-center gap-3 rounded-sm" aria-label="GA-DEV — на главную">
-          <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-base-line bg-base-lift">
-            <img src="/favicon.svg" alt="" className="h-full w-full object-contain p-1" />
-          </div>
-          <div className="leading-none">
-            <span className="font-display text-xl font-semibold tracking-tight text-sand">{BRAND}</span>
-            <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.25em] text-sand-dim">
-              {BRAND_TAGLINE}
-            </span>
-          </div>
+      <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5 sm:px-8">
+        <a href="#main" className="font-display text-sm font-medium tracking-tight text-sand" aria-label="GA-DEV — на главную">
+          {BRAND}
         </a>
 
         <LayoutGroup>
-          <nav className="hidden items-center gap-8 md:flex lg:gap-10" aria-label="Основная навигация">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Основная навигация">
             {nav.map((item) => {
               const active = activeSection === item.id
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`relative py-1 font-sans text-sm tracking-wide transition-colors ${
-                    active ? 'text-copper-glow' : 'text-sand-muted hover:text-sand'
+                  className={`relative rounded-full px-3 py-1.5 text-sm transition-colors ${
+                    active ? 'text-sand' : 'text-sand-muted hover:text-sand'
                   }`}
                 >
-                  {item.label}
                   {active && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-copper"
+                      className="absolute inset-0 rounded-full bg-white/10"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
+                  <span className="relative">{item.label}</span>
                 </a>
               )
             })}
           </nav>
         </LayoutGroup>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
-          <a href="#contact" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+        <div className="flex items-center gap-2">
+          <a href="#contact" className="btn-primary hidden !h-10 !px-4 sm:inline-flex">
             Заявка
           </a>
           <button
@@ -97,12 +87,11 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
-            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 border border-base-line bg-base-lift md:hidden"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-white/10 md:hidden"
             onClick={() => setOpen((v) => !v)}
           >
-            <span className={`h-0.5 w-5 bg-sand transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />
-            <span className={`h-0.5 w-5 bg-sand transition ${open ? 'opacity-0' : ''}`} />
-            <span className={`h-0.5 w-5 bg-sand transition-transform ${open ? '-translate-y-2 -rotate-45' : ''}`} />
+            <span className={`h-px w-4 bg-sand transition-transform ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+            <span className={`h-px w-4 bg-sand transition-transform ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
           </button>
         </div>
       </div>
@@ -110,26 +99,21 @@ export function Header() {
       {open && (
         <motion.div
           id="mobile-nav"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          className="max-h-[min(70vh,calc(100dvh-5rem))] overflow-y-auto border-t border-base-line bg-base md:hidden"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="border-t border-white/10 bg-base md:hidden"
         >
-          <nav className="flex flex-col gap-1 px-4 py-6" aria-label="Мобильное меню">
-            {nav.map((item) => {
-              const active = activeSection === item.id
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`border-b border-base-line py-4 font-sans text-[16px] ${
-                    active ? 'text-copper-glow' : 'text-sand'
-                  }`}
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </a>
-              )
-            })}
+          <nav className="flex flex-col px-5 py-4" aria-label="Мобильное меню">
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="border-b border-white/10 py-4 text-[16px] text-sand"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
             <a href="#contact" className="btn-primary mt-4" onClick={() => setOpen(false)}>
               Оставить заявку
             </a>

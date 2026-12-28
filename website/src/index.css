@@ -4,37 +4,22 @@
 
 @layer base {
   :root {
-    --color-base-rgb: 9 8 7;
-    --color-base-lift-rgb: 16 13 11;
-    --color-base-card-rgb: 22 18 15;
-    --color-base-line-rgb: 52 42 34;
-    --color-sand-rgb: 244 234 222;
-    --color-sand-muted-rgb: 176 160 146;
-    --color-sand-dim-rgb: 118 104 92;
-    --color-copper-rgb: 212 122 74;
-    --color-copper-dim-rgb: 164 86 50;
-    --color-copper-glow-rgb: 232 176 128;
-    --color-fg-rgb: 18 12 9;
-    --grid-line-rgb: 244 234 222;
-  }
-
-  html.light {
-    --color-base-rgb: 246 239 230;
-    --color-base-lift-rgb: 236 226 214;
-    --color-base-card-rgb: 255 250 244;
-    --color-base-line-rgb: 214 198 182;
-    --color-sand-rgb: 28 20 16;
-    --color-sand-muted-rgb: 86 70 58;
-    --color-sand-dim-rgb: 112 94 80;
-    --color-copper-rgb: 176 84 42;
-    --color-copper-dim-rgb: 140 64 30;
-    --color-copper-glow-rgb: 212 122 74;
-    --color-fg-rgb: 255 248 240;
-    --grid-line-rgb: 28 20 16;
+    --color-base-rgb: 9 9 11;
+    --color-base-lift-rgb: 17 17 19;
+    --color-base-card-rgb: 20 20 23;
+    --color-base-line-rgb: 39 39 42;
+    --color-sand-rgb: 250 250 250;
+    --color-sand-muted-rgb: 161 161 170;
+    --color-sand-dim-rgb: 113 113 122;
+    --color-accent-rgb: 250 250 250;
+    --color-accent-dim-rgb: 212 212 216;
+    --color-fg-rgb: 9 9 11;
+    --grid-line-rgb: 255 255 255;
   }
 
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -44,16 +29,12 @@
   }
 
   body {
-    @apply bg-base text-sand antialiased;
-    font-feature-settings: 'ss01' on, 'kern' on;
-    transition:
-      background-color 0.35s ease,
-      color 0.35s ease;
+    @apply bg-base font-sans text-sand antialiased;
   }
 
   ::selection {
-    color: rgb(var(--color-fg-rgb));
-    background: rgb(var(--color-copper-rgb) / 0.88);
+    color: #09090b;
+    background: #fafafa;
   }
 
   :focus:not(:focus-visible) {
@@ -62,13 +43,7 @@
 
   a:focus-visible,
   button:focus-visible {
-    @apply rounded-sm outline outline-2 outline-offset-[6px] outline-copper/70;
-  }
-
-  input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible {
-    @apply rounded-sm outline outline-2 outline-offset-2 outline-copper/60;
+    @apply rounded-md outline outline-2 outline-offset-4 outline-white/70;
   }
 }
 
@@ -77,42 +52,31 @@
     text-wrap: balance;
   }
   .noise-overlay {
-    @apply pointer-events-none fixed inset-0 z-[100] opacity-[0.04];
+    @apply pointer-events-none fixed inset-0 z-[80] opacity-[0.035];
     background-image: theme('backgroundImage.noise');
-    background-size: 128px 128px;
+    background-size: 160px 160px;
     mix-blend-mode: overlay;
-  }
-  html.light .noise-overlay {
-    @apply opacity-[0.05];
-    mix-blend-mode: multiply;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 border border-copper bg-copper px-7 py-3.5 font-sans text-sm font-semibold tracking-wide text-fg transition duration-200 hover:bg-copper-glow active:scale-[0.98];
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-fg transition duration-200 hover:bg-zinc-200 active:scale-[0.98];
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center border border-base-line px-7 py-3.5 font-sans text-sm font-medium tracking-wide text-sand transition duration-200 hover:border-copper/50 hover:text-copper-glow active:scale-[0.98];
+    @apply inline-flex h-12 items-center justify-center rounded-full border border-white/10 px-6 text-sm font-medium text-sand transition duration-200 hover:border-white/30 hover:bg-white/5 active:scale-[0.98];
   }
-  .field-underline {
-    @apply w-full border-b border-base-line bg-transparent py-3 font-sans text-sand transition-colors duration-200 placeholder:text-sand-dim/50 focus:border-copper focus:outline-none;
+  .field-underline,
+  .field-box,
+  .field-select {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-sans text-sm text-sand transition-colors duration-200 placeholder:text-sand-dim focus:border-white/30 focus:outline-none;
   }
   .field-box {
-    @apply w-full resize-none border border-base-line bg-base-lift px-4 py-3 font-sans text-sm text-sand transition-colors duration-200 placeholder:text-sand-dim/50 focus:border-copper focus:outline-none;
-  }
-  .field-select {
-    @apply w-full border border-base-line bg-base-lift px-3 py-3 font-sans text-sm text-sand transition-colors duration-200 focus:border-copper focus:outline-none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .noise-overlay {
-    opacity: 0.02;
+    @apply resize-none;
   }
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(var(--color-base-line-rgb)) rgb(var(--color-base-rgb));
+  scrollbar-color: #27272a #09090b;
 }

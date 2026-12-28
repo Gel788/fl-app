@@ -75,26 +75,24 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" ref={ref} className="relative scroll-mt-24 pb-24 sm:pb-32">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+    <section id="contact" ref={ref} className="relative scroll-mt-24 pb-20 sm:pb-28">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: reduce ? 0.01 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden border border-base-line bg-base-card"
+          transition={{ duration: reduce ? 0.01 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden rounded-[24px] border border-white/10 bg-base-card"
         >
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="border-b border-base-line bg-copper p-8 sm:p-12 lg:border-b-0 lg:border-r">
-              <p className="font-mono text-xs uppercase tracking-[0.32em] text-fg/70">Контакты</p>
-              <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.05] text-fg sm:text-5xl">
-                Готовы начать
-                <br />
-                проект?
+          <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="border-b border-white/10 p-8 sm:p-10 lg:border-b-0 lg:border-r">
+              <p className="text-sm text-sand-muted">Контакты</p>
+              <h2 className="mt-4 font-display text-3xl font-medium leading-tight text-sand sm:text-4xl">
+                Готовы начать проект?
               </h2>
-              <p className="mt-6 max-w-sm text-sm leading-relaxed text-fg/80">
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand-muted">
                 Расскажите об идее — ответим в Telegram в рабочее время.
               </p>
-              <div className="mt-10 space-y-3 text-sm text-fg">
+              <div className="mt-8 space-y-3 text-sm text-sand">
                 <a href={`mailto:${CONTACT_EMAIL}`} className="block font-medium underline-offset-4 hover:underline">
                   {CONTACT_EMAIL}
                 </a>
@@ -108,7 +106,7 @@ export function Contact() {
             <div className="p-6 sm:p-10 lg:p-12">
               {status === 'sent' ? (
                 <div className="flex min-h-[320px] flex-col items-center justify-center text-center">
-                  <p className="font-display text-3xl text-sand">Заявка отправлена</p>
+                  <p className="font-display text-2xl font-medium text-sand">Заявка отправлена</p>
                   <p className="mt-3 max-w-sm text-sm text-sand-muted">
                     Спасибо! Свяжемся с вами в Telegram в течение 2 часов.
                   </p>
@@ -120,26 +118,26 @@ export function Contact() {
                 <form onSubmit={onSubmit} className="space-y-6">
                   <div className="grid gap-6 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-sand-dim">Имя *</span>
+                      <span className="mb-2 block text-sm text-sand-muted">Имя *</span>
                       <input required name="name" type="text" autoComplete="name" className="field-underline" />
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-sand-dim">Telegram *</span>
+                      <span className="mb-2 block text-sm text-sand-muted">Telegram *</span>
                       <input required name="telegram" type="text" placeholder="@username" className="field-underline" />
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-sand-dim">Телефон *</span>
+                      <span className="mb-2 block text-sm text-sand-muted">Телефон *</span>
                       <input required name="phone" type="tel" autoComplete="tel" className="field-underline" />
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-sand-dim">Компания *</span>
+                      <span className="mb-2 block text-sm text-sand-muted">Компания *</span>
                       <input required name="company" type="text" autoComplete="organization" className="field-underline" />
                     </label>
                   </div>
 
                   <div className="grid gap-6 sm:grid-cols-3">
                     <label className="block">
-                      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-sand-dim">Тип проекта *</span>
+                      <span className="mb-2 block text-sm text-sand-muted">Тип проекта *</span>
                       <select required name="projectType" className="field-select" defaultValue="">
                         <option value="" disabled>
                           Выберите
@@ -152,7 +150,7 @@ export function Contact() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-sand-dim">Бюджет *</span>
+                      <span className="mb-2 block text-sm text-sand-muted">Бюджет *</span>
                       <select required name="budget" className="field-select" defaultValue="">
                         <option value="" disabled>
                           Выберите
@@ -165,7 +163,7 @@ export function Contact() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-sand-dim">Сроки *</span>
+                      <span className="mb-2 block text-sm text-sand-muted">Сроки *</span>
                       <select required name="timeline" className="field-select" defaultValue="">
                         <option value="" disabled>
                           Выберите
@@ -180,7 +178,7 @@ export function Contact() {
                   </div>
 
                   <label className="block">
-                    <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-sand-dim">О проекте *</span>
+                      <span className="mb-2 block text-sm text-sand-muted">О проекте *</span>
                     <textarea
                       required
                       name="message"
@@ -194,13 +192,13 @@ export function Contact() {
                     <input required name="privacy" type="checkbox" className="mt-1" />
                     <span>
                       Согласен с{' '}
-                      <a href="/privacy.html" className="text-copper-glow underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
+                      <a href="/privacy.html" className="text-sand underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
                         политикой конфиденциальности
                       </a>
                     </span>
                   </label>
 
-                  {status === 'error' && <p className="text-sm text-copper-glow">{error}</p>}
+                  {status === 'error' && <p className="text-sm text-sand">{error}</p>}
 
                   <button type="submit" className="btn-primary w-full sm:w-auto" disabled={status === 'sending'}>
                     {status === 'sending' ? 'Отправляем…' : 'Отправить заявку'}

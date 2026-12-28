@@ -8,10 +8,10 @@ const ThemeContext = createContext<Ctx | null>(null)
 
 const STORAGE_KEY = 'gadev-theme'
 
-function applyDom(theme: Theme) {
-  document.documentElement.classList.toggle('light', theme === 'light')
+function applyDom(_theme: Theme) {
+  document.documentElement.classList.remove('light')
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#f6efe6' : '#090807')
+  if (meta) meta.setAttribute('content', '#09090b')
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

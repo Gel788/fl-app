@@ -18,7 +18,7 @@ export default function App() {
       <SplashScreen />
       <a
         href="#main"
-        className="fixed left-4 top-4 z-[200] -translate-y-16 border border-copper bg-copper px-4 py-2 text-xs font-medium uppercase tracking-wider text-fg transition focus:translate-y-0 focus:outline-none"
+        className="fixed left-4 top-4 z-[200] -translate-y-16 rounded-full bg-white px-4 py-2 text-xs font-medium text-fg transition focus:translate-y-0 focus:outline-none"
       >
         К контенту
       </a>
