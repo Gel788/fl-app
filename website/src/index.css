@@ -4,33 +4,33 @@
 
 @layer base {
   :root {
-    --color-base-rgb: 12 11 9;
-    --color-base-lift-rgb: 18 16 14;
-    --color-base-card-rgb: 24 21 18;
-    --color-base-line-rgb: 42 38 34;
-    --color-sand-rgb: 232 228 220;
-    --color-sand-muted-rgb: 156 150 144;
-    --color-sand-dim-rgb: 92 88 84;
-    --color-lime-rgb: 223 255 28;
-    --color-lime-dim-rgb: 159 184 20;
-    --color-lime-glow-rgb: 244 255 122;
-    --color-fg-rgb: 12 11 9;
-    --grid-line-rgb: 232 228 220;
+    --color-base-rgb: 9 8 7;
+    --color-base-lift-rgb: 16 13 11;
+    --color-base-card-rgb: 22 18 15;
+    --color-base-line-rgb: 52 42 34;
+    --color-sand-rgb: 244 234 222;
+    --color-sand-muted-rgb: 176 160 146;
+    --color-sand-dim-rgb: 118 104 92;
+    --color-copper-rgb: 212 122 74;
+    --color-copper-dim-rgb: 164 86 50;
+    --color-copper-glow-rgb: 232 176 128;
+    --color-fg-rgb: 18 12 9;
+    --grid-line-rgb: 244 234 222;
   }
 
   html.light {
-    --color-base-rgb: 244 241 234;
-    --color-base-lift-rgb: 235 230 220;
-    --color-base-card-rgb: 255 255 255;
-    --color-base-line-rgb: 212 207 196;
-    --color-sand-rgb: 20 18 16;
-    --color-sand-muted-rgb: 74 72 68;
-    --color-sand-dim-rgb: 108 104 96;
-    --color-lime-rgb: 196 217 0;
-    --color-lime-dim-rgb: 138 159 0;
-    --color-lime-glow-rgb: 223 255 28;
-    --color-fg-rgb: 12 11 9;
-    --grid-line-rgb: 20 18 16;
+    --color-base-rgb: 246 239 230;
+    --color-base-lift-rgb: 236 226 214;
+    --color-base-card-rgb: 255 250 244;
+    --color-base-line-rgb: 214 198 182;
+    --color-sand-rgb: 28 20 16;
+    --color-sand-muted-rgb: 86 70 58;
+    --color-sand-dim-rgb: 112 94 80;
+    --color-copper-rgb: 176 84 42;
+    --color-copper-dim-rgb: 140 64 30;
+    --color-copper-glow-rgb: 212 122 74;
+    --color-fg-rgb: 255 248 240;
+    --grid-line-rgb: 28 20 16;
   }
 
   html {
@@ -45,7 +45,7 @@
 
   body {
     @apply bg-base text-sand antialiased;
-    font-feature-settings: 'ss01' on;
+    font-feature-settings: 'ss01' on, 'kern' on;
     transition:
       background-color 0.35s ease,
       color 0.35s ease;
@@ -53,7 +53,7 @@
 
   ::selection {
     color: rgb(var(--color-fg-rgb));
-    background: rgb(var(--color-lime-rgb) / 0.88);
+    background: rgb(var(--color-copper-rgb) / 0.88);
   }
 
   :focus:not(:focus-visible) {
@@ -62,13 +62,13 @@
 
   a:focus-visible,
   button:focus-visible {
-    @apply rounded-sm outline outline-2 outline-offset-[6px] outline-lime/70;
+    @apply rounded-sm outline outline-2 outline-offset-[6px] outline-copper/70;
   }
 
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    @apply rounded-sm outline outline-2 outline-offset-2 outline-lime/60;
+    @apply rounded-sm outline outline-2 outline-offset-2 outline-copper/60;
   }
 }
 
@@ -77,29 +77,32 @@
     text-wrap: balance;
   }
   .noise-overlay {
-    @apply pointer-events-none fixed inset-0 z-[100] opacity-[0.035];
+    @apply pointer-events-none fixed inset-0 z-[100] opacity-[0.04];
     background-image: theme('backgroundImage.noise');
     background-size: 128px 128px;
     mix-blend-mode: overlay;
   }
   html.light .noise-overlay {
-    @apply opacity-[0.045];
+    @apply opacity-[0.05];
     mix-blend-mode: multiply;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-lime bg-lime px-8 py-4 font-mono text-sm font-semibold uppercase tracking-widest text-fg transition-colors duration-200 hover:bg-lime-glow active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 border border-copper bg-copper px-7 py-3.5 font-sans text-sm font-semibold tracking-wide text-fg transition duration-200 hover:bg-copper-glow active:scale-[0.98];
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center border border-base-line px-8 py-4 font-mono text-sm uppercase tracking-widest text-sand transition-colors duration-200 hover:border-lime/50 hover:text-lime active:scale-[0.98];
+    @apply inline-flex items-center justify-center border border-base-line px-7 py-3.5 font-sans text-sm font-medium tracking-wide text-sand transition duration-200 hover:border-copper/50 hover:text-copper-glow active:scale-[0.98];
   }
   .field-underline {
-    @apply w-full border-b border-base-line bg-transparent py-3 font-sans text-sand transition-colors duration-200 placeholder:text-sand-dim/45 focus:border-lime focus:outline-none;
+    @apply w-full border-b border-base-line bg-transparent py-3 font-sans text-sand transition-colors duration-200 placeholder:text-sand-dim/50 focus:border-copper focus:outline-none;
   }
   .field-box {
-    @apply w-full resize-none border border-base-line bg-base-lift px-4 py-3 font-sans text-sm text-sand transition-colors duration-200 placeholder:text-sand-dim/45 focus:border-lime focus:outline-none;
+    @apply w-full resize-none border border-base-line bg-base-lift px-4 py-3 font-sans text-sm text-sand transition-colors duration-200 placeholder:text-sand-dim/50 focus:border-copper focus:outline-none;
+  }
+  .field-select {
+    @apply w-full border border-base-line bg-base-lift px-3 py-3 font-sans text-sm text-sand transition-colors duration-200 focus:border-copper focus:outline-none;
   }
 }
 
@@ -112,18 +115,4 @@
 * {
   scrollbar-width: thin;
   scrollbar-color: rgb(var(--color-base-line-rgb)) rgb(var(--color-base-rgb));
-}
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-*::-webkit-scrollbar-track {
-  background: rgb(var(--color-base-rgb));
-}
-*::-webkit-scrollbar-thumb {
-  background: rgb(var(--color-base-line-rgb));
-  border-radius: 4px;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--color-sand-dim-rgb));
 }

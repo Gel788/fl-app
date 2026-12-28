@@ -4,6 +4,8 @@ import { TechMarquee } from './components/TechMarquee'
 import { Services } from './components/Services'
 import { Process } from './components/Process'
 import { Cases } from './components/Cases'
+import { Reviews } from './components/Reviews'
+import { Faq } from './components/Faq'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/ScrollProgress'
@@ -16,7 +18,7 @@ export default function App() {
       <SplashScreen />
       <a
         href="#main"
-        className="fixed left-4 top-4 z-[200] -translate-y-16 border border-lime bg-lime px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-fg transition focus:translate-y-0 focus:outline-none"
+        className="fixed left-4 top-4 z-[200] -translate-y-16 border border-copper bg-copper px-4 py-2 text-xs font-medium uppercase tracking-wider text-fg transition focus:translate-y-0 focus:outline-none"
       >
         К контенту
       </a>
@@ -36,6 +38,12 @@ export default function App() {
         </ScrollSection>
         <ScrollSection>
           <Cases />
+        </ScrollSection>
+        <ScrollSection>
+          <Reviews />
+        </ScrollSection>
+        <ScrollSection>
+          <Faq />
         </ScrollSection>
         <ScrollSection>
           <Contact />

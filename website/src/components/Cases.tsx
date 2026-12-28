@@ -1,8 +1,29 @@
-import { motion, useInView, useReducedMotion, AnimatePresence } from 'framer-motion'
-import { useRef, useState, useCallback } from 'react'
-import { caseStudies, type CaseStudy } from '../data/cases'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { useCallback, useMemo, useRef, useState } from 'react'
+import { caseFilters, caseStudies, type CaseCategory, type CaseStudy } from '../data/cases'
 import { assetUrl } from '../lib/assetUrl'
 import { CaseDetailModal } from './CaseDetailModal'
+
+function Cover({ c, eager }: { c: CaseStudy; eager?: boolean }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return (
+      <div className="flex h-full w-full items-end bg-base-lift p-6">
+        <p className="font-display text-2xl text-sand">{c.title}</p>
+      </div>
+    )
+  }
+  return (
+    <img
+      src={assetUrl(c.cover)}
+      alt=""
+      className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  )
+}
 
 function CaseCard({
   c,
@@ -22,145 +43,33 @@ function CaseCard({
       type="button"
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: reduce ? 0 : 0.04 * index, duration: reduce ? 0.01 : 0.45 }}
-      whileHover={
-        reduce
-          ? undefined
-          : {
-              y: -5,
-              transition: { type: 'spring', stiffness: 380, damping: 26 },
-            }
-      }
+      transition={{ delay: reduce ? 0 : 0.03 * index, duration: reduce ? 0.01 : 0.45 }}
       onClick={() => onOpenDetail(c)}
       aria-label={`Подробнее: ${c.title}`}
-      className="group flex w-full flex-col overflow-hidden border border-base-line bg-base p-0 text-left transition-colors duration-300 hover:border-lime/40 hover:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.75),inset_0_0_0_1px_rgba(223,255,28,0.1)]"
+      className="group flex w-full flex-col overflow-hidden border border-base-line bg-base p-0 text-left transition hover:border-copper/40 hover:shadow-copper"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-base-lift">
-        <img
-          src={assetUrl(c.cover)}
-          alt=""
-          className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-          loading="lazy"
-          decoding="async"
-        />
-        <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent opacity-90`}
-        />
-        <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${c.accent} opacity-40 mix-blend-screen`}
-        />
+        <Cover c={c} />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base via-base/15 to-transparent" />
         {c.logo && (
           <img
             src={assetUrl(c.logo)}
             alt=""
-            className="pointer-events-none absolute left-4 top-4 h-8 max-w-[140px] object-contain object-left drop-shadow-md sm:h-9"
+            className="pointer-events-none absolute left-4 top-4 h-8 max-w-[140px] object-contain object-left drop-shadow-md"
             loading="lazy"
           />
         )}
-        <span className="pointer-events-none absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.3em] text-lime">
+        <span className="pointer-events-none absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.28em] text-copper-glow">
           {c.tag}
         </span>
       </div>
-
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="font-display text-xl font-bold text-sand sm:text-2xl">{c.title}</h3>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-display text-2xl font-semibold text-sand">{c.title}</h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-sand-muted">{c.desc}</p>
-
-        {c.gallery.length > 0 && (
-          <div className="mt-5 flex gap-2 overflow-x-auto pb-1" aria-hidden>
-            {c.gallery.slice(0, 4).map((thumb, i) => (
-              <div
-                key={`${thumb}-${i}`}
-                className="relative h-11 w-16 shrink-0 overflow-hidden border border-base-line bg-base-lift transition group-hover:border-lime/40"
-              >
-                <img src={assetUrl(thumb)} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-            ))}
-          </div>
-        )}
-
-        <span className="mt-6 inline-flex w-fit items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-sand-dim group-hover:text-lime">
+        <span className="mt-6 inline-flex items-center gap-2 text-sm text-sand-dim group-hover:text-copper-glow">
           Подробнее
           <span aria-hidden>↗</span>
         </span>
-      </div>
-    </motion.button>
-  )
-}
-
-function FeaturedCase({
-  c,
-  index,
-  inView,
-  reduce,
-  onOpenDetail,
-}: {
-  c: CaseStudy
-  index: number
-  inView: boolean
-  reduce: boolean | null
-  onOpenDetail: (c: CaseStudy) => void
-}) {
-  return (
-    <motion.button
-      type="button"
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: reduce ? 0 : 0.02 * index, duration: reduce ? 0.01 : 0.55 }}
-      whileHover={
-        reduce
-          ? undefined
-          : {
-              y: -3,
-              transition: { type: 'spring', stiffness: 360, damping: 28 },
-            }
-      }
-      onClick={() => onOpenDetail(c)}
-      aria-label={`Подробнее: ${c.title}`}
-      className="group relative w-full overflow-hidden border border-base-line bg-base p-0 text-left transition-shadow duration-300 hover:border-lime/35 hover:shadow-[0_28px_70px_-32px_rgba(0,0,0,0.8)] md:col-span-2 xl:col-span-2"
-    >
-      <div className="grid lg:grid-cols-12 lg:gap-0">
-        <div className="relative aspect-[16/11] overflow-hidden bg-base-lift lg:col-span-7 lg:aspect-auto lg:min-h-[340px]">
-          <img
-            src={assetUrl(c.cover)}
-            alt=""
-            className="h-full w-full object-cover transition duration-[1.1s] ease-out group-hover:scale-[1.03]"
-            loading="eager"
-            decoding="async"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-base/80 via-transparent to-transparent lg:from-base/60" />
-          <div
-            className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${c.accent} opacity-30 mix-blend-screen`}
-          />
-          {c.logo && (
-            <img
-              src={assetUrl(c.logo)}
-              alt=""
-              className="pointer-events-none absolute left-6 top-6 h-10 max-w-[180px] object-contain object-left sm:h-11"
-            />
-          )}
-        </div>
-
-        <div className="flex flex-col justify-center border-t border-base-line p-8 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:border-base-line">
-          <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-lime">{c.tag}</p>
-          <h3 className="mt-4 font-display text-3xl font-bold leading-tight text-sand sm:text-4xl">{c.title}</h3>
-          <p className="mt-4 text-base leading-relaxed text-sand-muted">{c.desc}</p>
-
-          <div className="mt-8 flex flex-wrap gap-2" aria-hidden>
-            {c.gallery.slice(0, 3).map((thumb, i) => (
-              <div
-                key={`${thumb}-${i}`}
-                className="relative h-14 w-24 overflow-hidden border border-base-line bg-base-lift transition group-hover:border-lime/50"
-              >
-                <img src={assetUrl(thumb)} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-            ))}
-          </div>
-
-          <span className="mt-8 inline-flex w-fit items-center gap-3 border border-lime bg-lime px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-fg transition group-hover:bg-lime-glow">
-            Детальный просмотр
-          </span>
-        </div>
       </div>
     </motion.button>
   )
@@ -171,79 +80,75 @@ export function Cases() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const reduce = useReducedMotion()
   const [activeCase, setActiveCase] = useState<CaseStudy | null>(null)
+  const [filter, setFilter] = useState<CaseCategory>('all')
 
   const openDetail = useCallback((c: CaseStudy) => {
     setActiveCase(c)
   }, [])
 
+  const visible = useMemo(
+    () => (filter === 'all' ? caseStudies : caseStudies.filter((c) => c.category === filter)),
+    [filter],
+  )
+
   return (
     <section id="cases" ref={ref} className="relative scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: reduce ? 0.01 : 0.45 }}
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.35em] text-lime">Кейсы</p>
-            <motion.div
-              className="mt-3 h-px max-w-[120px] origin-left bg-gradient-to-r from-lime/90 to-transparent"
-              initial={{ scaleX: 0 }}
-              animate={inView ? { scaleX: 1 } : {}}
-              transition={{ duration: reduce ? 0.01 : 0.75, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <h2 className="mt-5 font-display text-display-lg font-bold text-sand">
-              Реальные
-              <br />
-              <span className="text-sand-muted">продукты</span>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}}>
+            <p className="font-mono text-xs uppercase tracking-[0.32em] text-copper">Кейсы</p>
+            <h2 className="mt-5 font-display text-display-lg font-semibold text-sand">
+              Работы студии
+              <span className="block text-sand-muted">недвижимость, медицина, стройка и продукты</span>
             </h2>
-            <p className="mt-4 max-w-xl text-sm text-sand-muted sm:text-base">
-              Превью, логотипы и детальный разбор: задачи, решение, стек и материалы.
+            <p className="mt-4 max-w-xl text-sm text-sand-muted sm:text-[16px]">
+              Описания собраны по материалам портфолио и публичным репозиториям. Где есть живой сайт — стоит ссылка.
             </p>
           </motion.div>
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            className="inline-flex w-fit items-center gap-2 border border-base-line px-6 py-3 font-mono text-xs uppercase tracking-widest text-sand transition hover:border-lime hover:text-lime active:scale-[0.98]"
-          >
+          <a href="#contact" className="btn-ghost w-fit">
             Запросить оценку
-            <span aria-hidden>→</span>
-          </motion.a>
+          </a>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {caseStudies.map((c, i) =>
-            c.featured ? (
-              <FeaturedCase
-                key={c.id}
-                c={c}
-                index={i}
-                inView={inView}
-                reduce={reduce}
-                onOpenDetail={openDetail}
-              />
-            ) : (
-              <CaseCard
-                key={c.id}
-                c={c}
-                index={i}
-                inView={inView}
-                reduce={reduce}
-                onOpenDetail={openDetail}
-              />
-            ),
-          )}
+        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Фильтр кейсов">
+          {caseFilters.map((f) => {
+            const active = filter === f.id
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(f.id)}
+                className={`border px-4 py-2 text-sm transition ${
+                  active
+                    ? 'border-copper bg-copper text-fg'
+                    : 'border-base-line text-sand-muted hover:border-copper/40 hover:text-sand'
+                }`}
+              >
+                {f.label}
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {visible.map((c, i) => (
+            <CaseCard
+              key={c.id}
+              c={c}
+              index={i}
+              inView={inView}
+              reduce={reduce}
+              onOpenDetail={openDetail}
+            />
+          ))}
         </div>
       </div>
 
       <AnimatePresence>
         {activeCase && (
-          <CaseDetailModal
-            key={activeCase.id}
-            caseStudy={activeCase}
-            onClose={() => setActiveCase(null)}
-          />
+          <CaseDetailModal key={activeCase.id} caseStudy={activeCase} onClose={() => setActiveCase(null)} />
         )}
       </AnimatePresence>
     </section>

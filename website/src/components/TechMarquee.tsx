@@ -62,7 +62,7 @@ export function TechMarquee() {
             className="font-mono text-[13px] font-medium uppercase tracking-[0.35em] text-sand-dim"
           >
             {t}
-            <span className="mx-6 text-lime/40">·</span>
+            <span className="mx-6 text-copper/40">·</span>
           </span>
         ))}
       </motion.div>
