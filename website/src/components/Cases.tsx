@@ -1,250 +1,143 @@
-import { motion, useInView, useReducedMotion, AnimatePresence } from 'framer-motion'
-import { useRef, useState, useCallback } from 'react'
-import { caseStudies, type CaseStudy } from '../data/cases'
+import { AnimatePresence } from 'framer-motion'
+import { useCallback, useMemo, useRef, useState } from 'react'
+import { caseFilters, caseStudies, type CaseCategory, type CaseStudy } from '../data/cases'
 import { assetUrl } from '../lib/assetUrl'
 import { CaseDetailModal } from './CaseDetailModal'
 
-function CaseCard({
-  c,
-  index,
-  inView,
-  reduce,
-  onOpenDetail,
-}: {
-  c: CaseStudy
-  index: number
-  inView: boolean
-  reduce: boolean | null
-  onOpenDetail: (c: CaseStudy) => void
-}) {
+const covers = [
+  'from-[#ff4d1a] via-[#7a1d12] to-[#12080c]',
+  'from-[#5b63ff] via-[#241848] to-[#07060a]',
+  'from-[#ff8a54] via-[#3a1420] to-[#07060a]',
+  'from-[#c44bff] via-[#2a1238] to-[#07060a]',
+]
+
+function Cover({ c }: { c: CaseStudy }) {
+  const [failed, setFailed] = useState(false)
+  const generated = failed || c.cover.endsWith('.svg')
+  if (generated) {
+    return (
+      <div className={`flex h-full w-full flex-col justify-end bg-gradient-to-br ${covers[c.title.length % covers.length]} p-6`}>
+        <p className="font-display text-3xl font-medium leading-none text-white sm:text-4xl">{c.title}</p>
+      </div>
+    )
+  }
   return (
-    <motion.button
-      type="button"
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: reduce ? 0 : 0.04 * index, duration: reduce ? 0.01 : 0.45 }}
-      whileHover={
-        reduce
-          ? undefined
-          : {
-              y: -5,
-              transition: { type: 'spring', stiffness: 380, damping: 26 },
-            }
-      }
-      onClick={() => onOpenDetail(c)}
-      aria-label={`Подробнее: ${c.title}`}
-      className="group flex w-full flex-col overflow-hidden border border-base-line bg-base p-0 text-left transition-colors duration-300 hover:border-lime/40 hover:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.75),inset_0_0_0_1px_rgba(223,255,28,0.1)]"
-    >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-base-lift">
-        <img
-          src={assetUrl(c.cover)}
-          alt=""
-          className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-          loading="lazy"
-          decoding="async"
-        />
-        <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-base via-base/20 to-transparent opacity-90`}
-        />
-        <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${c.accent} opacity-40 mix-blend-screen`}
-        />
-        {c.logo && (
-          <img
-            src={assetUrl(c.logo)}
-            alt=""
-            className="pointer-events-none absolute left-4 top-4 h-8 max-w-[140px] object-contain object-left drop-shadow-md sm:h-9"
-            loading="lazy"
-          />
-        )}
-        <span className="pointer-events-none absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.3em] text-lime">
-          {c.tag}
-        </span>
-      </div>
-
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="font-display text-xl font-bold text-sand sm:text-2xl">{c.title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-sand-muted">{c.desc}</p>
-
-        {c.gallery.length > 0 && (
-          <div className="mt-5 flex gap-2 overflow-x-auto pb-1" aria-hidden>
-            {c.gallery.slice(0, 4).map((thumb, i) => (
-              <div
-                key={`${thumb}-${i}`}
-                className="relative h-11 w-16 shrink-0 overflow-hidden border border-base-line bg-base-lift transition group-hover:border-lime/40"
-              >
-                <img src={assetUrl(thumb)} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-            ))}
-          </div>
-        )}
-
-        <span className="mt-6 inline-flex w-fit items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-sand-dim group-hover:text-lime">
-          Подробнее
-          <span aria-hidden>↗</span>
-        </span>
-      </div>
-    </motion.button>
+    <img
+      src={assetUrl(c.cover)}
+      alt=""
+      className="h-full w-full object-cover object-top"
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
   )
 }
 
-function FeaturedCase({
-  c,
-  index,
-  inView,
-  reduce,
-  onOpenDetail,
-}: {
-  c: CaseStudy
-  index: number
-  inView: boolean
-  reduce: boolean | null
-  onOpenDetail: (c: CaseStudy) => void
-}) {
+function CaseCard({ c, onOpen }: { c: CaseStudy; onOpen: (c: CaseStudy) => void }) {
+  const ref = useRef<HTMLButtonElement>(null)
+  const phone = /ios|android|mobile/i.test(c.tag)
+
   return (
-    <motion.button
+    <button
+      ref={ref}
       type="button"
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: reduce ? 0 : 0.02 * index, duration: reduce ? 0.01 : 0.55 }}
-      whileHover={
-        reduce
-          ? undefined
-          : {
-              y: -3,
-              transition: { type: 'spring', stiffness: 360, damping: 28 },
-            }
-      }
-      onClick={() => onOpenDetail(c)}
+      onClick={() => onOpen(c)}
       aria-label={`Подробнее: ${c.title}`}
-      className="group relative w-full overflow-hidden border border-base-line bg-base p-0 text-left transition-shadow duration-300 hover:border-lime/35 hover:shadow-[0_28px_70px_-32px_rgba(0,0,0,0.8)] md:col-span-2 xl:col-span-2"
+      className="group w-[78vw] shrink-0 snap-start text-left sm:w-[420px]"
+      onPointerMove={(event) => {
+        if (event.pointerType !== 'mouse' || !ref.current) return
+        const rect = ref.current.getBoundingClientRect()
+        const x = (event.clientX - rect.left) / rect.width - 0.5
+        const y = (event.clientY - rect.top) / rect.height - 0.5
+        ref.current.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 7}deg)`
+      }}
+      onPointerLeave={() => {
+        if (ref.current) ref.current.style.transform = ''
+      }}
     >
-      <div className="grid lg:grid-cols-12 lg:gap-0">
-        <div className="relative aspect-[16/11] overflow-hidden bg-base-lift lg:col-span-7 lg:aspect-auto lg:min-h-[340px]">
-          <img
-            src={assetUrl(c.cover)}
-            alt=""
-            className="h-full w-full object-cover transition duration-[1.1s] ease-out group-hover:scale-[1.03]"
-            loading="eager"
-            decoding="async"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-base/80 via-transparent to-transparent lg:from-base/60" />
-          <div
-            className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${c.accent} opacity-30 mix-blend-screen`}
-          />
-          {c.logo && (
-            <img
-              src={assetUrl(c.logo)}
-              alt=""
-              className="pointer-events-none absolute left-6 top-6 h-10 max-w-[180px] object-contain object-left sm:h-11"
-            />
-          )}
+      <div className={`overflow-hidden rounded-[28px] border border-white/10 bg-[#120c12] shadow-[0_0_40px_rgb(255_77_26_/_0.08)] transition duration-300 group-hover:border-[#ff4d1a]/50 ${phone ? 'mx-auto max-w-[280px]' : ''}`}>
+        <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+          <span className="h-2 w-2 rounded-full bg-[#ff4d1a]" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="ml-2 truncate text-[11px] text-sand-dim">{c.title}</span>
         </div>
-
-        <div className="flex flex-col justify-center border-t border-base-line p-8 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:border-base-line">
-          <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-lime">{c.tag}</p>
-          <h3 className="mt-4 font-display text-3xl font-bold leading-tight text-sand sm:text-4xl">{c.title}</h3>
-          <p className="mt-4 text-base leading-relaxed text-sand-muted">{c.desc}</p>
-
-          <div className="mt-8 flex flex-wrap gap-2" aria-hidden>
-            {c.gallery.slice(0, 3).map((thumb, i) => (
-              <div
-                key={`${thumb}-${i}`}
-                className="relative h-14 w-24 overflow-hidden border border-base-line bg-base-lift transition group-hover:border-lime/50"
-              >
-                <img src={assetUrl(thumb)} alt="" className="h-full w-full object-cover" loading="lazy" />
-              </div>
-            ))}
-          </div>
-
-          <span className="mt-8 inline-flex w-fit items-center gap-3 border border-lime bg-lime px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-fg transition group-hover:bg-lime-glow">
-            Детальный просмотр
-          </span>
+        <div className={`relative overflow-hidden bg-black ${phone ? 'aspect-[9/16]' : 'aspect-[16/10]'}`}>
+          <Cover c={c} />
         </div>
       </div>
-    </motion.button>
+      <p className="mt-4 text-xs uppercase tracking-[0.16em] text-[#ff8a54] [text-shadow:0_2px_16px_rgb(0_0_0_/_0.9)]">{c.tag}</p>
+      <h3 className="mt-2 font-display text-2xl font-medium text-sand [text-shadow:0_2px_18px_rgb(0_0_0_/_0.9)]">{c.title}</h3>
+      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-sand [text-shadow:0_1px_14px_rgb(0_0_0_/_0.9)]">{c.desc}</p>
+    </button>
   )
 }
 
 export function Cases() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-  const reduce = useReducedMotion()
   const [activeCase, setActiveCase] = useState<CaseStudy | null>(null)
+  const [filter, setFilter] = useState<CaseCategory>('all')
+  const scroller = useRef<HTMLDivElement>(null)
 
-  const openDetail = useCallback((c: CaseStudy) => {
-    setActiveCase(c)
-  }, [])
+  const openDetail = useCallback((c: CaseStudy) => setActiveCase(c), [])
+  const visible = useMemo(
+    () => (filter === 'all' ? caseStudies : caseStudies.filter((c) => c.category === filter)),
+    [filter],
+  )
+
+  const slide = (direction: number) => {
+    scroller.current?.scrollBy({ left: direction * 440, behavior: 'smooth' })
+  }
 
   return (
-    <section id="cases" ref={ref} className="relative scroll-mt-24 py-24 sm:py-32">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: reduce ? 0.01 : 0.45 }}
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.35em] text-lime">Кейсы</p>
-            <motion.div
-              className="mt-3 h-px max-w-[120px] origin-left bg-gradient-to-r from-lime/90 to-transparent"
-              initial={{ scaleX: 0 }}
-              animate={inView ? { scaleX: 1 } : {}}
-              transition={{ duration: reduce ? 0.01 : 0.75, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <h2 className="mt-5 font-display text-display-lg font-bold text-sand">
-              Реальные
-              <br />
-              <span className="text-sand-muted">продукты</span>
-            </h2>
-            <p className="mt-4 max-w-xl text-sm text-sand-muted sm:text-base">
-              Превью, логотипы и детальный разбор: задачи, решение, стек и материалы.
+    <section id="cases" className="relative scroll-mt-28 py-24 sm:py-32">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="flex items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-sm uppercase tracking-[0.22em] text-[#ff8a54]">Кейсы</p>
+            <h2 className="mt-4 font-display text-display-lg font-medium text-sand">Работы студии</h2>
+            <p className="mt-4 text-sm leading-relaxed text-sand-muted sm:text-[16px]">
+              Стоматология, недвижимость, HoReCa, бьюти и продуктовые системы. Где есть живой сайт — ссылка внутри кейса.
             </p>
-          </motion.div>
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            className="inline-flex w-fit items-center gap-2 border border-base-line px-6 py-3 font-mono text-xs uppercase tracking-widest text-sand transition hover:border-lime hover:text-lime active:scale-[0.98]"
-          >
-            Запросить оценку
-            <span aria-hidden>→</span>
-          </motion.a>
+          </div>
+          <div className="flex shrink-0 gap-2 pb-1">
+            <button type="button" className="btn-ghost !h-11 !px-4" onClick={() => slide(-1)} aria-label="Предыдущие кейсы">
+              ←
+            </button>
+            <button type="button" className="btn-ghost !h-11 !px-4" onClick={() => slide(1)} aria-label="Следующие кейсы">
+              →
+            </button>
+          </div>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {caseStudies.map((c, i) =>
-            c.featured ? (
-              <FeaturedCase
-                key={c.id}
-                c={c}
-                index={i}
-                inView={inView}
-                reduce={reduce}
-                onOpenDetail={openDetail}
-              />
-            ) : (
-              <CaseCard
-                key={c.id}
-                c={c}
-                index={i}
-                inView={inView}
-                reduce={reduce}
-                onOpenDetail={openDetail}
-              />
-            ),
-          )}
+        <div className="mt-8 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Фильтр кейсов">
+          {caseFilters.map((f) => {
+            const active = filter === f.id
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(f.id)}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm transition ${
+                  active ? 'bg-[#ff4d1a] text-[#140806]' : 'border border-white/10 text-sand-muted hover:text-sand'
+                }`}
+              >
+                {f.label}
+              </button>
+            )
+          })}
         </div>
       </div>
 
+      <div ref={scroller} className="mt-10 flex gap-5 overflow-x-auto px-5 pb-6 sm:px-[max(2rem,calc((100vw-1280px)/2+2rem))]">
+        {visible.map((c) => (
+          <CaseCard key={c.id} c={c} onOpen={openDetail} />
+        ))}
+      </div>
+
       <AnimatePresence>
-        {activeCase && (
-          <CaseDetailModal
-            key={activeCase.id}
-            caseStudy={activeCase}
-            onClose={() => setActiveCase(null)}
-          />
-        )}
+        {activeCase && <CaseDetailModal key={activeCase.id} caseStudy={activeCase} onClose={() => setActiveCase(null)} />}
       </AnimatePresence>
     </section>
   )

@@ -10,7 +10,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="flex h-11 w-11 items-center justify-center border border-base-line bg-base-lift text-sand transition hover:border-lime/40 hover:text-lime"
+      className="flex h-11 w-11 items-center justify-center border border-base-line bg-base-lift text-sand transition hover:border-copper/40 hover:text-copper-glow"
       aria-label={light ? 'Включить тёмную тему' : 'Включить светлую тему'}
       title={light ? 'Тёмная тема' : 'Светлая тема'}
     >

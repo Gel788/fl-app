@@ -4,42 +4,42 @@
     <meta charset="UTF-8" />
     <script>
       try {
-        if (localStorage.getItem('flapp-theme') === 'light') document.documentElement.classList.add('light')
+        document.documentElement.classList.remove('light')
       } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/brand/mars-color.webp" as="image" type="image/webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0c0b09" />
+    <meta name="theme-color" content="#07060a" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
     <meta
       name="description"
-      content="FL App — мобильные приложения, веб-сервисы и инфраструктура: от стратегии до релиза и поддержки."
+      content="GA-DEV — премиум студия веб и мобильной разработки в Москве. Сайты, CRM, приложения: архитектура, скорость, UX. Портфолио и заявка."
     />
-    <meta name="keywords" content="разработка приложений, мобильная разработка, веб-разработка, React, React Native, IT-студия, Москва" />
+    <meta
+      name="keywords"
+      content="GA-DEV, заказ сайтов москва, мобильные приложения, CRM, веб-разработка, IT-студия"
+    />
     <link rel="canonical" href="https://fl-app.ru/" />
     <link rel="alternate" hreflang="ru" href="https://fl-app.ru/" />
     <link rel="alternate" hreflang="x-default" href="https://fl-app.ru/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://fl-app.ru/" />
-    <meta property="og:site_name" content="FL App" />
+    <meta property="og:site_name" content="GA-DEV" />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="og:title" content="FL App — продуктовая IT-студия" />
+    <meta property="og:title" content="GA-DEV — премиум студия разработки" />
     <meta
       property="og:description"
-      content="Мобильные приложения и веб — от стратегии до релиза. FL App."
+      content="Веб и мобильные продукты премиум-класса: сайты, CRM и приложения. GA-DEV."
     />
-    <meta property="og:image" content="https://fl-app.ru/logo.png" />
-    <meta property="og:image:alt" content="FL App — логотип" />
+    <meta property="og:image" content="https://fl-app.ru/brand/mars.jpg" />
+    <meta property="og:image:alt" content="GA-DEV" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FL App — продуктовая IT-студия" />
-    <meta
-      name="twitter:description"
-      content="Мобильные приложения и веб — от стратегии до релиза. Продуктовая IT-студия."
-    />
-    <meta name="twitter:image" content="https://fl-app.ru/logo.png" />
-    <title>FL App — продуктовая IT-студия</title>
+    <meta name="twitter:title" content="GA-DEV — премиум студия разработки" />
+    <meta name="twitter:description" content="Веб и мобильные продукты премиум-класса. GA-DEV." />
+    <meta name="twitter:image" content="https://fl-app.ru/brand/mars.jpg" />
+    <title>GA-DEV — премиум студия разработки</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -47,20 +47,23 @@
           {
             "@type": "Organization",
             "@id": "https://fl-app.ru/#organization",
-            "name": "FL App",
+            "name": "GA-DEV",
+            "alternateName": "GA-DEV Premium Engineering",
             "url": "https://fl-app.ru/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://fl-app.ru/logo.png"
-            },
-            "email": "hello@fl-app.ru"
+            "logo": "https://fl-app.ru/favicon.svg",
+            "email": "info@ga-dev.ru",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Москва",
+              "addressCountry": "RU"
+            }
           },
           {
             "@type": "WebSite",
             "@id": "https://fl-app.ru/#website",
             "url": "https://fl-app.ru/",
-            "name": "FL App",
-            "description": "Продуктовая IT-студия: мобильные приложения и веб — от стратегии до релиза и поддержки.",
+            "name": "GA-DEV",
+            "description": "Премиум студия разработки веб-сайтов и мобильных приложений.",
             "publisher": { "@id": "https://fl-app.ru/#organization" },
             "inLanguage": "ru-RU"
           },
@@ -68,7 +71,7 @@
             "@type": "WebPage",
             "@id": "https://fl-app.ru/#webpage",
             "url": "https://fl-app.ru/",
-            "name": "FL App — продуктовая IT-студия",
+            "name": "GA-DEV — премиум студия разработки",
             "isPartOf": { "@id": "https://fl-app.ru/#website" },
             "about": { "@id": "https://fl-app.ru/#organization" },
             "inLanguage": "ru-RU"
@@ -76,11 +79,11 @@
         ]
       }
     </script>
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>

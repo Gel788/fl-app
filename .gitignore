@@ -1,15 +1,30 @@
 # Dependencies
 node_modules/
+website/node_modules/
 
 # Build output
 dist/
+website/dist/
 
 # OS / editor
 .DS_Store
+**/.DS_Store
 *.log
+Thumbs.db
+
+# Secrets
 .env
 .env.*
 !.env.example
+website/.env
+website/.env.*
 
-# IDE (optional local)
+# IDE
 .idea/
+.vscode/
+*.swp
+
+# Archives / junk
+*.zip
+*.tar
+*.tar.gz

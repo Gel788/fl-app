@@ -1,73 +1,40 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
 
 const steps = [
-  { n: 'I', title: 'Исследование', text: 'Бизнес, аудитория, метрики, ограничения.' },
-  { n: 'II', title: 'Дизайн', text: 'Прототипы, UI, согласование без бесконечных правок.' },
-  { n: 'III', title: 'Разработка', text: 'Спринты, ревью, тесты, документация.' },
-  { n: 'IV', title: 'Запуск', text: 'Релиз, мониторинг, итерации по данным.' },
+  { n: '01', title: 'Анализ', text: 'Бизнес, ограничения и техническое задание.' },
+  { n: '02', title: 'Дизайн', text: 'Прототип и интерфейс до разработки.' },
+  { n: '03', title: 'Разработка', text: 'Код, инфраструктура и интеграции.' },
+  { n: '04', title: 'Запуск', text: 'Тесты, релиз и сопровождение.' },
 ]
 
 export function Process() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-  const reduce = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.75', 'end 0.4'] })
+  const scaleY = useSpring(scrollYProgress, { stiffness: 80, damping: 24 })
 
   return (
-    <section id="process" ref={ref} className="relative scroll-mt-24 border-t border-base-line bg-base-lift py-24 sm:py-32">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: reduce ? 0.01 : 0.5 }}
-          className="mb-16 max-w-2xl"
-        >
-          <p className="font-mono text-xs uppercase tracking-[0.35em] text-lime">Процесс</p>
-          <h2 className="mt-4 font-display text-display-lg font-bold text-sand">Четыре фазы — один контур ответственности</h2>
-        </motion.div>
-
-        <div className="relative mb-14 hidden lg:block">
-          <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-base-line" />
+    <section id="process" ref={ref} className="relative scroll-mt-28 py-24 sm:py-32">
+      <div className="mx-auto grid max-w-[1280px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <p className="text-sm uppercase tracking-[0.22em] text-[#ff8a54]">Процесс</p>
+          <h2 className="mt-4 font-display text-display-lg font-medium text-sand">Четыре этапа</h2>
+        </div>
+        <div className="relative pl-8">
+          <div className="absolute bottom-0 left-0 top-0 w-[2px] bg-white/10" />
           <motion.div
-            className="absolute left-0 top-1/2 h-[2px] w-full origin-left -translate-y-1/2 rounded-full bg-gradient-to-r from-lime via-lime/80 to-lime/30"
-            initial={{ scaleX: 0 }}
-            animate={inView ? { scaleX: 1 } : {}}
-            transition={{ duration: reduce ? 0.01 : 1.05, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-0 top-0 w-[2px] origin-top bg-[#ff4d1a] shadow-[0_0_18px_#ff4d1a]"
+            style={{ scaleY, height: '100%' }}
           />
-          <div className="relative flex justify-between">
-            {steps.map((step, i) => (
-              <motion.div
-                key={step.n}
-                initial={{ scale: 0.5, opacity: 0 }}
-                animate={inView ? { scale: 1, opacity: 1 } : {}}
-                transition={
-                  reduce
-                    ? { duration: 0.01 }
-                    : { delay: 0.08 * i, type: 'spring', stiffness: 400, damping: 22 }
-                }
-                className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-lime/50 bg-base font-mono text-xs font-medium text-lime shadow-[0_0_0_4px] shadow-base-lift"
-              >
-                {step.n}
-              </motion.div>
+          <div className="space-y-16">
+            {steps.map((step) => (
+              <article key={step.n}>
+                <p className="font-display text-sm text-[#ff8a54]">{step.n}</p>
+                <h3 className="mt-2 font-display text-3xl font-medium text-sand">{step.title}</h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-sand-muted">{step.text}</p>
+              </article>
             ))}
           </div>
-        </div>
-
-        <div className="grid gap-0 lg:grid-cols-4">
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.n}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: reduce ? 0 : 0.08 * i, duration: reduce ? 0.01 : 0.45 }}
-              whileHover={reduce ? undefined : { y: -2 }}
-              className="group relative border-t border-base-line pt-10 transition-colors hover:bg-base/30 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 first:lg:border-l-0 first:lg:pl-0"
-            >
-              <div className="font-mono text-xs text-sand-dim lg:hidden">{step.n}</div>
-              <h3 className="mt-4 font-display text-lg font-bold text-sand lg:mt-0">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-sand-muted">{step.text}</p>
-            </motion.div>
-          ))}
         </div>
       </div>
     </section>

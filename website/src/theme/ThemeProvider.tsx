@@ -6,12 +6,12 @@ type Ctx = { theme: Theme; setTheme: (t: Theme) => void; toggle: () => void }
 
 const ThemeContext = createContext<Ctx | null>(null)
 
-const STORAGE_KEY = 'flapp-theme'
+const STORAGE_KEY = 'gadev-theme'
 
-function applyDom(theme: Theme) {
-  document.documentElement.classList.toggle('light', theme === 'light')
+function applyDom(_theme: Theme) {
+  document.documentElement.classList.remove('light')
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#0c0b09')
+  if (meta) meta.setAttribute('content', '#09090b')
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -38,10 +38,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       /* ignore */
     }
-    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
-    const initial: Theme = prefersLight ? 'light' : 'dark'
-    setThemeState(initial)
-    applyDom(initial)
+    applyDom('dark')
   }, [])
 
   const toggle = useCallback(() => {

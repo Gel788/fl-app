@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 
-/** Секции, совпадающие с якорями в шапке */
-const SECTION_IDS = ['services', 'process', 'cases', 'contact'] as const
+const SECTION_IDS = ['services', 'process', 'cases', 'reviews', 'contact'] as const
 
 export type ScrollSpySection = (typeof SECTION_IDS)[number] | null
 
-const HEADER_OFFSET = 104
+const HEADER_OFFSET = 128
 
 export function useScrollSpy(): ScrollSpySection {
   const [active, setActive] = useState<ScrollSpySection>(null)
