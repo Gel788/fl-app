@@ -99,7 +99,7 @@ export function Cases() {
             <p className="font-mono text-xs uppercase tracking-[0.32em] text-copper">Кейсы</p>
             <h2 className="mt-5 font-display text-display-lg font-semibold text-sand">
               Работы студии
-              <span className="block text-sand-muted">недвижимость, медицина, стройка и продукты</span>
+              <span className="block text-sand-muted">стоматология, HoReCa, бьюти, маркет и продукты</span>
             </h2>
             <p className="mt-4 max-w-xl text-sm text-sand-muted sm:text-[16px]">
               Описания собраны по материалам портфолио и публичным репозиториям. Где есть живой сайт — стоит ссылка.

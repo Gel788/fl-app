@@ -6,6 +6,9 @@ export type CaseCategory =
   | 'dental'
   | 'construction'
   | 'crm'
+  | 'horeca'
+  | 'beauty'
+  | 'market'
   | 'product'
 
 export type CaseDetail = {
@@ -42,6 +45,9 @@ export const caseFilters: { id: CaseCategory; label: string }[] = [
   { id: 'dental', label: 'Стоматология' },
   { id: 'construction', label: 'Стройка' },
   { id: 'crm', label: 'CRM' },
+  { id: 'horeca', label: 'Еда / HoReCa' },
+  { id: 'beauty', label: 'Бьюти' },
+  { id: 'market', label: 'Маркет / платформы' },
   { id: 'product', label: 'Продукты' },
 ]
 
@@ -73,51 +79,30 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    id: 'merimovs',
+    id: 'meri-estate',
     tag: 'Недвижимость · PropTech',
     category: 'realty',
-    title: 'Merimovs.ru',
-    desc: 'Сайт и мобильное приложение агентства недвижимости: каталог объектов, заявки и сопровождение сделки.',
+    title: 'Meri Estate / Meri Movs',
+    desc: 'Один проект агентства недвижимости: сайт merimovs.ru, каталог, фильтры, карта и iOS-приложение Meri Movs.',
     cover: `${base}/Merimovs/cover.png`,
     gallery: [`${base}/Merimovs/screen-2.png`, `${base}/Merimovs/screen-3.png`],
     accent: 'from-sky-500/20 to-transparent',
     featured: true,
-    detail: {
-      lead: 'Цифровой контур для агентства: единый опыт на вебе и в приложении.',
-      summary:
-        'Для merimovs.ru спроектировали и реализовали публичный сайт и мобильные клиенты: презентация объектов, поиск и фильтры, заявки и коммуникация с брокером.',
-      role: 'Продукт, UI/UX, веб, мобильное приложение',
-      stack: ['React', 'React Native', 'TypeScript', 'Node.js'],
-    },
-  },
-  {
-    id: 'meri-estate',
-    tag: 'Недвижимость',
-    category: 'realty',
-    title: 'Meri Estate',
-    desc: 'Поиск недвижимости: фильтры, карта и калькулятор ипотеки. В README репозитория — iOS-приложение Meri Movs для агентства.',
-    cover: `${base}/MeriEstate/cover.svg`,
-    gallery: [],
-    accent: 'from-orange-500/15 to-transparent',
     repo: 'https://github.com/Gel788/meri-estate',
     detail: {
-      lead: 'Каталог объектов, карта и финансовые расчёты для покупателя и агента.',
+      lead: 'Meri Estate и Meri Movs — один контур недвижимости, без отдельного дубля.',
       summary:
-        'Публичное описание репозитория: современный сайт поиска недвижимости на React с фильтрами, картой и калькулятором ипотеки. README описывает iOS-приложение Meri Movs: продажа и аренда, избранное, карточка объекта, связь с агентом. Живой homepage у репозитория сейчас не открывается — ссылка ведёт на GitHub.',
-      stack: ['React', 'SwiftUI', 'MapKit'],
-      solution: [
-        'Поиск и фильтры по типу, цене, площади и городу.',
-        'Карта объектов и калькулятор ипотеки.',
-        'Карточка объекта и контакт с агентом.',
-      ],
+        'В портфолио есть сайт и мобильные клиенты merimovs.ru: каталог, поиск, заявки и связь с брокером. Публичный репозиторий meri-estate описывает поиск недвижимости с фильтрами, картой и калькулятором ипотеки; README — iOS-приложение Meri Movs: продажа и аренда, избранное, карточка объекта, связь с агентом.',
+      role: 'Продукт, UI/UX, веб, мобильное приложение',
+      stack: ['React', 'React Native', 'SwiftUI', 'MapKit', 'TypeScript'],
     },
   },
   {
     id: 'amadent',
     tag: 'Стоматология · CRM',
     category: 'dental',
-    title: 'Амадент М360',
-    desc: 'CRM для медцентра и стоматологии: записи, медкарты, финансы и аналитика клиники.',
+    title: 'Amadent / Амадент М360',
+    desc: 'CRM для медцентра и стоматологии: записи, медкарты, финансы и аналитика. В материалах владельца проект также фигурирует как Amadentwallet.',
     cover: `${base}/Амадент М/1uhuGO.jpg`,
     logo: `${base}/AmadentM/logo-amadent.svg`,
     gallery: [
@@ -292,9 +277,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'prodayu-more',
-    tag: 'Travel · EdTech',
-    category: 'product',
+    tag: 'Travel · HoReCa',
+    category: 'horeca',
     title: 'Продаю море',
+    repo: 'https://github.com/Gel788/prozayumore',
     desc: 'Туристическая платформа: веб, мобильное приложение и ЭДО между клиентом и туроператором.',
     cover: `${base}/ПродаюМоре/prodayu-cover.png`,
     logo: `${base}/ПродаюМоре/logo-prodayu-more.svg`,
@@ -303,7 +289,7 @@ export const caseStudies: CaseStudy[] = [
     detail: {
       lead: 'Комплексная экосистема бронирования и документооборота для туроператора.',
       summary:
-        'Веб, мобильные клиенты и контур ЭДО: каталог, оплаты, договоры и ваучеры. Фокус — скорость сделки и прозрачность статусов.',
+        'Веб, мобильные клиенты и контур ЭДО: каталог, оплаты, договоры и ваучеры. Публичный репозиторий prozayumore описывает iOS-приложение Tour Finder на SwiftUI: поиск туров, избранное, кабинет и карточка тура.',
       role: 'Продукт, дизайн-система, веб, мобайл, бэкенд, интеграции',
       stack: ['React', 'React Native', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'],
       metrics: [
@@ -435,6 +421,299 @@ export const caseStudies: CaseStudy[] = [
         'Модуль ЭДО в экосистеме Госуслуг: формирование, подписание и валидация документов, маршрутизация по ролям, уведомления, аудит и идемпотентность операций.',
       stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Kafka', 'OpenAPI'],
       metrics: [{ label: 'Согласования', value: '−29% время' }],
+    },
+  },
+  {
+    id: 'dent-giloyan',
+    tag: 'Стоматология',
+    category: 'dental',
+    title: 'Dent Giloyan',
+    desc: 'Стоматологический проект из списка работ студии. Публичного репозитория с описанием нет — кейс оставлен по названию и направлению.',
+    cover: `${base}/DentGiloyan/cover.svg`,
+    gallery: [],
+    accent: 'from-rose-400/15 to-transparent',
+    detail: {
+      summary:
+        'Проект в направлении стоматологии. Отдельного публичного описания, стека и живой ссылки в открытых источниках нет, поэтому кейс ограничен названием и направлением.',
+    },
+  },
+  {
+    id: 'zaven-smile',
+    tag: 'Стоматология',
+    category: 'dental',
+    title: 'ZavenSmile',
+    desc: 'План улыбки: кабинет врача и ссылка пациенту. Рядом в материалах владельца — zaven-smile-plan и zaven-wallet.',
+    cover: `${base}/ZavenSmile/cover.svg`,
+    gallery: [],
+    accent: 'from-teal-400/15 to-transparent',
+    detail: {
+      summary:
+        'Репозиторий zaven-smile-plan описывает MVP: кабинет врача, ссылка пациенту, инструкция, опрос, фото и PDF. Отдельные пункты zaven-wallet в открытых источниках не раскрыты — в кейс не добавлялись вымышленные функции кошелька.',
+      stack: ['Next.js'],
+    },
+  },
+  {
+    id: 'zaven-sedrakovich',
+    tag: 'Стоматология',
+    category: 'dental',
+    title: 'Zavensedrakovich.ru',
+    desc: 'Сайт стоматологического направления. Репозиторий закрытый, публичный homepage сейчас не открывается.',
+    cover: `${base}/ZavenSedrakovich/cover.svg`,
+    gallery: [],
+    accent: 'from-cyan-400/15 to-transparent',
+    detail: {
+      summary:
+        'В списке работ владельца есть Zavensedrakovich.ru. Одноимённый репозиторий существует, но закрыт; заявленный homepage zavensedrakovichru.vercel.app на момент сборки кейса отвечал 404. Описание ограничено названием и направлением.',
+    },
+  },
+  {
+    id: 'salon-crm',
+    tag: 'CRM · салон',
+    category: 'crm',
+    title: 'CRM салона',
+    desc: 'CRM для салона: журнал, клиенты и касса. Публичный контур AM Beauty SaaS.',
+    cover: `${base}/SalonCrm/cover.svg`,
+    gallery: [],
+    accent: 'from-fuchsia-400/15 to-transparent',
+    href: 'https://am-beauty-saas.vercel.app',
+    repo: 'https://github.com/Gel788/am-beauty-saas',
+    detail: {
+      summary:
+        'Публичный сайт am-beauty-saas открывается как вход в студию: журнал, клиенты и касса салона. Это отдельный кейс от витрины AM Beauty.',
+      stack: ['TypeScript'],
+    },
+  },
+  {
+    id: 'profi-crm',
+    tag: 'CRM',
+    category: 'crm',
+    title: 'Profi CRM',
+    desc: 'CRM продаж: контакты, лиды, сделки, задачи и коммуникации.',
+    cover: `${base}/ProfiCrm/cover.svg`,
+    gallery: [],
+    accent: 'from-amber-400/15 to-transparent',
+    detail: {
+      summary:
+        'Репозиторий ania-profi-crm описывает рабочую CRM: контакты, лиды, конвертация в сделку, стадии, задачи, email и звонки, KPI на дашборде. Публичного homepage нет.',
+      stack: ['NestJS', 'Next.js', 'Prisma', 'TypeScript'],
+    },
+  },
+  {
+    id: 'the-byk',
+    tag: 'HoReCa',
+    category: 'horeca',
+    title: 'The Бык',
+    desc: 'Доставка еды и админ-контур сети: рестораны, меню, заказы и бронирования.',
+    cover: `${base}/TheByk/cover.svg`,
+    gallery: [],
+    accent: 'from-orange-500/20 to-transparent',
+    href: 'https://byk-food-delivery.vercel.app',
+    repo: 'https://github.com/Gel788/byk-food-delivery',
+    detail: {
+      summary:
+        'Публичный репозиторий byk-food-delivery: веб-приложение заказа еды, рестораны, меню, корзина, кабинет и бронирование. byk-full-project описывает админ-панель сети THE БЫК, THE ПИВО, MOSCA и THE ГРУЗИЯ.',
+      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    },
+  },
+  {
+    id: 'the-pivo',
+    tag: 'HoReCa',
+    category: 'horeca',
+    title: 'The Pivo',
+    desc: 'Админ-панель сети ресторанов The Pivo: меню, заказы, бронирования и аналитика.',
+    cover: `${base}/ThePivo/cover.svg`,
+    gallery: [],
+    accent: 'from-yellow-600/15 to-transparent',
+    repo: 'https://github.com/Gel788/the-pivo-admin',
+    detail: {
+      summary:
+        'Публичный репозиторий the-pivo-admin: административная панель сети The Pivo — аналитика, меню, заказы, рестораны, пользователи и бронирования. Живой homepage сейчас показывает только тестовый статус соединения.',
+      stack: ['React', 'TypeScript', 'Material-UI', 'Redux Toolkit'],
+    },
+  },
+  {
+    id: 'nas-horeca',
+    tag: 'HoReCa',
+    category: 'horeca',
+    title: 'НАС HoReCa',
+    desc: 'Сайт проекта НАС: аудит заведения, школа персонала и открытие под ключ.',
+    cover: `${base}/NasHoreca/cover.svg`,
+    gallery: [],
+    accent: 'from-stone-400/15 to-transparent',
+    href: 'https://nas-horeca.vercel.app',
+    detail: {
+      summary:
+        'Публичный сайт nas-horeca.vercel.app описывает НАС как практику для HoReCa: аудит, обучение персонала и запуск заведения. Репозитории nas-horeca и nas-horeca-web закрытые; в кейс взято только то, что видно на живом сайте.',
+    },
+  },
+  {
+    id: 'am-beauty',
+    tag: 'Бьюти · e-commerce',
+    category: 'beauty',
+    title: 'AM Beauty',
+    desc: 'Витрина премиальной косметики: каталог формул, карточки средств и корзина.',
+    cover: `${base}/AmBeauty/cover.svg`,
+    gallery: [],
+    accent: 'from-pink-400/15 to-transparent',
+    href: 'https://am-beauty-three.vercel.app',
+    repo: 'https://github.com/Gel788/am-beauty',
+    detail: {
+      summary:
+        'Публичный репозиторий am-beauty и сайт AM Beauty — премиальная косметика. На витрине каталог средств, состав и карточки продуктов. В списке владельца проект также назван am-beauty-look.',
+      stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    },
+  },
+  {
+    id: 'luna-bianca',
+    tag: 'Бьюти · dental cosmetic',
+    category: 'beauty',
+    title: 'Luna Bianca',
+    desc: 'Интерактивный прототип Dental & Cosmetic: UI kit и мобильные экраны.',
+    cover: `${base}/LunaBianca/cover.svg`,
+    gallery: [],
+    accent: 'from-violet-300/15 to-transparent',
+    href: 'https://luna-bianca-app.vercel.app',
+    repo: 'https://github.com/Gel788/luna-bianca-app',
+    detail: {
+      summary:
+        'Публичный сайт luna-bianca-app: Luna Bianca, Dental & Cosmetic, интерактивный прототип и UI kit. Репозиторий на Next.js и TypeScript, отдельного README нет.',
+      stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    },
+  },
+  {
+    id: 'jc-market',
+    tag: 'Маркетплейс',
+    category: 'market',
+    title: 'JC Market',
+    desc: 'Маркетплейс-направление из списка работ студии. Публичного репозитория с этим именем нет.',
+    cover: `${base}/JcMarket/cover.svg`,
+    gallery: [],
+    accent: 'from-sky-400/15 to-transparent',
+    detail: {
+      summary:
+        'Проект в группе маркетплейсов и платформ. Открытого репозитория JC MARKET с описанием и стеком нет, поэтому кейс ограничен названием и направлением.',
+    },
+  },
+  {
+    id: 'joycity-hub',
+    tag: 'Маркетплейс',
+    category: 'market',
+    title: 'JOYCITY Hub',
+    desc: 'Хабы поддержки селлеров Wildberries: каталог, заявка селлера и модерация.',
+    cover: `${base}/JoycityHub/cover.svg`,
+    gallery: [],
+    accent: 'from-indigo-400/15 to-transparent',
+    href: 'https://joycity-hub.vercel.app',
+    repo: 'https://github.com/Gel788/joycity-hub',
+    detail: {
+      summary:
+        'Публичный README: кураторский хаб поддержки селлеров Wildberries. Покупки на WB, заявки проходят ручную модерацию. Потоки покупателя, селлера и админа.',
+      stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    },
+  },
+  {
+    id: 'joycity',
+    tag: 'Платформа',
+    category: 'market',
+    title: 'JoyCity / Джой плейс',
+    desc: 'Цифровая платформа группы JoyCity: хаб направлений, кабинет и мини-CRM.',
+    cover: `${base}/Joycity/cover.svg`,
+    gallery: [],
+    accent: 'from-blue-400/15 to-transparent',
+    detail: {
+      summary:
+        'Репозиторий joycity-platform описывает единую платформу группы JoyCity: хаб, направления, личный кабинет и мини-CRM вместо нескольких отдельных сайтов. Публичного homepage нет.',
+      stack: ['Next.js', 'React', 'TypeScript'],
+    },
+  },
+  {
+    id: 'furniture-stile',
+    tag: 'Мебель · e-commerce',
+    category: 'product',
+    title: 'Furniture Style',
+    desc: 'Каталог премиальной мебели из дуба: коллекции, карточки и шоурум.',
+    cover: `${base}/Furniture/cover.svg`,
+    gallery: [],
+    accent: 'from-amber-700/20 to-transparent',
+    href: 'https://furniture-stile.vercel.app',
+    detail: {
+      summary:
+        'Публичный сайт furniture-stile.vercel.app: Furniture Style, каталог мебели по комнатам, карточки моделей и контакты шоурума. Репозиторий закрытый; GitHub-описание: premium furniture store.',
+    },
+  },
+  {
+    id: 'sagamon-ae',
+    tag: 'E-commerce',
+    category: 'product',
+    title: 'Sagamon AE',
+    desc: 'Витрина музыкальных инструментов в Дубае: гитары, пианино, ударные и аксессуары.',
+    cover: `${base}/SagamonAe/cover.svg`,
+    gallery: [],
+    accent: 'from-yellow-500/15 to-transparent',
+    href: 'https://sagamon-ae.vercel.app',
+    detail: {
+      summary:
+        'Публичный сайт sagamon-ae.vercel.app: магазин инструментов в Дубае с каталогом по категориям и ценами в дирхамах. Репозиторий закрытый; GitHub-описание: Dubai instrument floor store.',
+    },
+  },
+  {
+    id: 'armschool',
+    tag: 'Образование',
+    category: 'product',
+    title: 'Армскул',
+    desc: 'Образовательный проект из списка работ студии. Публичного репозитория нет.',
+    cover: `${base}/Armschool/cover.svg`,
+    gallery: [],
+    accent: 'from-red-400/15 to-transparent',
+    detail: {
+      summary: 'Кейс добавлен по названию и направлению. Открытых фактов о продукте, стеке и ссылке нет.',
+    },
+  },
+  {
+    id: 'voiny-hrista',
+    tag: 'Проект',
+    category: 'product',
+    title: 'Воины Христа',
+    desc: 'Проект из списка работ студии. Публичного репозитория и описания нет.',
+    cover: `${base}/Voiny/cover.svg`,
+    gallery: [],
+    accent: 'from-amber-300/15 to-transparent',
+    detail: {
+      summary: 'Кейс добавлен по названию из списка владельца. Открытых фактов о продукте нет.',
+    },
+  },
+  {
+    id: 'zavarin',
+    tag: 'E-commerce · ювелирный дом',
+    category: 'product',
+    title: 'Заварин',
+    desc: 'Сайт ювелирного дома: каталог православных изделий, кабинет и корзина.',
+    cover: `${base}/Zavarin/cover.svg`,
+    gallery: [],
+    accent: 'from-yellow-700/20 to-transparent',
+    href: 'https://albetr.vercel.app',
+    repo: 'https://github.com/Gel788/Zavarin',
+    detail: {
+      summary:
+        'Публичный репозиторий Zavarin и сайт Ювелирного дома ЗАВАРИН: каталог крестов, икон, колец и других изделий, кабинет, избранное и корзина.',
+      stack: ['HTML', 'CSS', 'JavaScript'],
+    },
+  },
+  {
+    id: 'napike',
+    tag: 'Медиафутбол',
+    category: 'product',
+    title: 'Лига НаПике',
+    desc: 'Лендинг Николая Осипова: Медиалига и турнир «НаПике».',
+    cover: `${base}/Napike/cover.svg`,
+    gallery: [],
+    accent: 'from-green-500/15 to-transparent',
+    href: 'https://nikolay-osipov-landing.vercel.app',
+    repo: 'https://github.com/Gel788/nikolay-osipov-landing',
+    detail: {
+      summary:
+        'Публичный сайт nikolay-osipov-landing: страница Николая Осипова о Медийной футбольной лиге и турнире «НаПике». В подвале указана разработка FL App. Репозиторий публичный, README — шаблон Vite.',
+      stack: ['React', 'TypeScript', 'Vite'],
     },
   },
 ]
