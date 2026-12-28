@@ -4,22 +4,23 @@
 
 @layer base {
   :root {
-    --color-base-rgb: 9 9 11;
-    --color-base-lift-rgb: 17 17 19;
-    --color-base-card-rgb: 20 20 23;
-    --color-base-line-rgb: 39 39 42;
-    --color-sand-rgb: 250 250 250;
-    --color-sand-muted-rgb: 161 161 170;
-    --color-sand-dim-rgb: 113 113 122;
-    --color-accent-rgb: 250 250 250;
-    --color-accent-dim-rgb: 212 212 216;
-    --color-fg-rgb: 9 9 11;
+    --color-base-rgb: 7 6 10;
+    --color-base-lift-rgb: 16 12 18;
+    --color-base-card-rgb: 18 14 20;
+    --color-base-line-rgb: 58 42 48;
+    --color-sand-rgb: 246 241 234;
+    --color-sand-muted-rgb: 186 174 166;
+    --color-sand-dim-rgb: 138 124 118;
+    --color-accent-rgb: 255 77 26;
+    --color-accent-dim-rgb: 255 138 84;
+    --color-fg-rgb: 12 8 8;
     --grid-line-rgb: 255 255 255;
   }
 
   html {
     scroll-padding-top: 6.5rem;
     color-scheme: dark;
+    background: #07060a;
   }
 
   html.has-cursor,
@@ -29,11 +30,15 @@
 
   body {
     @apply bg-base font-sans text-sand antialiased;
+    background:
+      radial-gradient(ellipse 50% 40% at 80% 10%, rgb(255 77 26 / 0.16), transparent 55%),
+      radial-gradient(ellipse 40% 30% at 10% 40%, rgb(78 86 255 / 0.12), transparent 50%),
+      #07060a;
   }
 
   ::selection {
-    color: #09090b;
-    background: #fafafa;
+    color: #120806;
+    background: #ff4d1a;
   }
 
   :focus:not(:focus-visible) {
@@ -42,7 +47,7 @@
 
   a:focus-visible,
   button:focus-visible {
-    @apply rounded-md outline outline-2 outline-offset-4 outline-white/70;
+    @apply rounded-md outline outline-2 outline-offset-4 outline-[#ff4d1a];
   }
 }
 
@@ -51,7 +56,7 @@
     text-wrap: balance;
   }
   .noise-overlay {
-    @apply pointer-events-none fixed inset-0 z-[80] opacity-[0.035];
+    @apply pointer-events-none fixed inset-0 z-[80] opacity-[0.05];
     background-image: theme('backgroundImage.noise');
     background-size: 160px 160px;
     mix-blend-mode: overlay;
@@ -60,17 +65,27 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-fg transition duration-200 hover:bg-zinc-200 active:scale-[0.98];
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#ff4d1a] px-6 text-sm font-semibold text-[#140806] transition duration-200 hover:bg-[#ff6a3d] active:scale-[0.98];
+    box-shadow: 0 0 28px rgb(255 77 26 / 0.38);
   }
   .btn-ghost {
-    @apply inline-flex h-12 items-center justify-center rounded-full border border-white/10 px-6 text-sm font-medium text-sand transition duration-200 hover:border-white/30 hover:bg-white/5 active:scale-[0.98];
+    @apply inline-flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-6 text-sm font-medium text-sand backdrop-blur-md transition duration-200 hover:border-[#ff4d1a]/60 hover:bg-[#ff4d1a]/10 active:scale-[0.98];
+  }
+  .field-underline,
+  .field-box,
+  .field-select {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 font-sans text-sm text-sand transition-colors duration-200 placeholder:text-sand-dim focus:border-[#ff4d1a]/70 focus:outline-none;
+  }
+  .field-box {
+    @apply resize-none;
   }
   .glass-pill {
     position: relative;
     border-radius: 999px;
-    background: rgb(9 9 11 / 0.58);
+    background: rgb(10 8 12 / 0.62);
     box-shadow:
-      0 18px 50px -28px rgb(0 0 0 / 0.85),
+      0 18px 50px -28px rgb(0 0 0 / 0.9),
+      0 0 32px rgb(255 77 26 / 0.12),
       inset 0 1px 0 rgb(255 255 255 / 0.08);
     backdrop-filter: blur(18px);
   }
@@ -80,13 +95,19 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(120deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.06) 42%, rgb(255 255 255 / 0.28));
+    background: linear-gradient(120deg, rgb(255 77 26 / 0.85), rgb(255 255 255 / 0.08) 42%, rgb(92 104 255 / 0.55));
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
+  }
+  .glass-panel {
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(12 9 14 / 0.62);
+    box-shadow: 0 0 0 1px rgb(255 77 26 / 0.08), 0 30px 80px -40px rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(18px);
   }
   .roll-label {
     position: relative;
@@ -120,17 +141,17 @@
     overflow: hidden;
     border-radius: 999px;
     padding: 0 16px;
-    color: #09090b;
+    color: #140806;
     font-size: 13px;
     font-weight: 600;
-    background: #fafafa;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 24px rgb(255 255 255 / 0.08);
+    background: #ff4d1a;
+    box-shadow: 0 0 22px rgb(255 77 26 / 0.4);
   }
   .header-cta::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 0.95) 48%, transparent 72%);
+    background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 0.55) 48%, transparent 72%);
     transform: translateX(-120%);
     animation: cta-shine 2.8s ease-in-out infinite;
   }
@@ -139,60 +160,114 @@
     z-index: 1;
   }
   .aurora {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    mix-blend-mode: screen;
+  }
+  .aurora-blob {
     position: absolute;
     border-radius: 999px;
-    filter: blur(42px);
-    pointer-events: none;
+    filter: blur(70px);
+    opacity: 0.58;
   }
   .aurora-a {
-    inset: 18% 12% auto auto;
-    width: 58%;
-    height: 46%;
-    background: rgb(255 255 255 / 0.16);
+    width: 42vw;
+    height: 42vw;
+    left: -8vw;
+    top: 18vh;
+    background: rgb(255 77 26 / 0.55);
+    animation: aurora-drift 18s ease-in-out infinite;
   }
   .aurora-b {
-    inset: auto auto 16% 18%;
-    width: 46%;
-    height: 38%;
-    background: rgb(196 168 140 / 0.16);
+    width: 36vw;
+    height: 36vw;
+    right: -6vw;
+    top: 8vh;
+    background: rgb(92 104 255 / 0.38);
+    animation: aurora-drift 22s ease-in-out infinite reverse;
   }
-  .planet-fallback {
+  .aurora-c {
+    width: 28vw;
+    height: 28vw;
+    left: 38vw;
+    bottom: -8vh;
+    background: rgb(255 120 64 / 0.28);
+    animation: aurora-drift 26s ease-in-out infinite;
+  }
+  .marquee-giant {
+    font-family: Unbounded, Manrope, sans-serif;
+    font-size: clamp(4.2rem, 11vw, 8.5rem);
+    font-weight: 500;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    color: rgb(255 77 26 / 0.55);
+    -webkit-text-stroke: 1px rgb(246 241 234 / 0.22);
+  }
+  .mars-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: #07060a;
+    transition: opacity 0.45s ease;
+  }
+  .mars-fallback-hide {
+    opacity: 0;
+  }
+  .mars-fallback-stars {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 0.7) 0.6px, transparent 0.7px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+  }
+  .mars-poster {
     position: relative;
-    height: 100%;
-    width: 100%;
-  }
-  .planet-core {
-    position: absolute;
-    inset: 16%;
+    display: block;
+    width: min(72vmin, 640px);
+    height: min(72vmin, 640px);
+    overflow: hidden;
     border-radius: 999px;
-    background:
-      radial-gradient(circle at 30% 26%, rgb(255 255 255 / 0.8), transparent 22%),
-      radial-gradient(circle at 68% 70%, rgb(8 8 9 / 0.95), transparent 48%),
-      radial-gradient(circle at 46% 42%, #8a8176, #2a2724 58%, #09090b 100%);
     box-shadow:
-      inset -18px -22px 40px rgb(0 0 0 / 0.55),
-      0 0 90px rgb(255 255 255 / 0.1);
+      inset -48px -28px 70px rgb(0 0 0 / 0.72),
+      0 0 90px rgb(255 77 26 / 0.32);
   }
-  .planet-ring {
+  .mars-poster img {
+    width: 190%;
+    height: 190%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 46%;
+    transform: translate(-24%, -22%);
+    filter: saturate(1.18) contrast(1.06);
+  }
+  .mars-poster::after {
+    content: '';
     position: absolute;
-    inset: 28% 8%;
-    border: 1px solid rgb(255 255 255 / 0.22);
-    border-radius: 999px;
-    transform: rotate(-18deg);
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 32% 28%, transparent 28%, rgb(8 4 6 / 0.62) 82%);
+    pointer-events: none;
   }
-  .field-underline,
-  .field-box,
-  .field-select {
-    @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-sans text-sm text-sand transition-colors duration-200 placeholder:text-sand-dim focus:border-white/30 focus:outline-none;
+  .mars-fallback-planet {
+    position: absolute;
+    right: -6%;
+    top: 6%;
   }
-  .field-box {
-    @apply resize-none;
+  .kinetic-word {
+    background: linear-gradient(90deg, #f6f1ea 0%, #ff4d1a 48%, #8d97ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #27272a #09090b;
+  scrollbar-color: #3a2a30 #07060a;
 }
 
 .cursor-dot,
@@ -206,22 +281,34 @@
 }
 
 .cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  background: #fafafa;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: #ff4d1a;
+  box-shadow: 0 0 16px rgb(255 77 26 / 0.8);
 }
 
 .cursor-ring {
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
-  border: 1px solid rgb(255 255 255 / 0.55);
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgb(255 77 26 / 0.7);
+  box-shadow: 0 0 18px rgb(255 77 26 / 0.25);
   transition: transform 0.18s ease;
 }
 
 .marquee-track {
   animation: marquee 42s linear infinite;
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, -3vh, 0) scale(1.12);
+  }
 }
 
 @keyframes marquee {
@@ -255,7 +342,8 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .status-dot,
-  .header-cta::before {
+  .header-cta::before,
+  .aurora-blob {
     animation: none;
   }
   .cursor-dot,

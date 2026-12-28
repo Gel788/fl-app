@@ -2,12 +2,12 @@ import { BRAND, CONTACT_EMAIL, SITE_HOST, SITE_URL, TELEGRAM_BOT, TELEGRAM_BOT_U
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10">
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-8 px-5 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-8">
+    <footer className="relative overflow-hidden border-t border-white/10 pt-16">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 sm:flex-row sm:items-start sm:justify-between sm:px-8">
         <div>
-          <p className="font-display text-sm font-medium text-sand">{BRAND}</p>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-sand-muted">
-            Веб и мобильные продукты. Москва.
+          <p className="text-sm text-sand-muted">Веб и мобильные продукты. Москва.</p>
+          <p className="mt-4 max-w-sm text-xs leading-relaxed text-sand-dim">
+            Текстура Марса: Solar System Scope, CC BY 4.0. Карта высот и нормалей собраны из этой же карты.
           </p>
         </div>
         <div className="flex flex-col gap-2 text-sm text-sand-muted">
@@ -25,7 +25,10 @@ export function Footer() {
           </a>
         </div>
       </div>
-      <div className="mx-auto max-w-[1120px] px-5 pb-8 text-sm text-sand-dim sm:px-8">© {new Date().getFullYear()} GA-DEV</div>
+      <p className="mt-10 px-3 font-display text-[18vw] font-medium leading-[0.8] tracking-[-0.06em] text-sand sm:px-6">
+        {BRAND}
+      </p>
+      <div className="px-5 py-6 text-sm text-sand-dim sm:px-8">© {new Date().getFullYear()} GA-DEV</div>
     </footer>
   )
 }

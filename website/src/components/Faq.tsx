@@ -31,11 +31,11 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="relative scroll-mt-24 py-20 sm:py-28">
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <p className="text-sm text-sand-muted">FAQ</p>
-        <h2 className="mt-3 font-display text-display-lg font-medium text-sand">Частые вопросы</h2>
-        <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+    <section id="faq" className="relative scroll-mt-28 py-24 sm:py-32">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <p className="text-sm uppercase tracking-[0.22em] text-[#ff8a54]">FAQ</p>
+        <h2 className="mt-4 font-display text-display-lg font-medium text-sand">Частые вопросы</h2>
+        <div className="glass-panel mt-10 divide-y divide-white/10 rounded-[28px] px-5 sm:px-8">
           {items.map((item, i) => {
             const expanded = open === i
             return (
@@ -46,8 +46,8 @@ export function Faq() {
                   aria-expanded={expanded}
                   onClick={() => setOpen(expanded ? null : i)}
                 >
-                  <span className="text-[16px] text-sand sm:text-lg">{item.q}</span>
-                  <span className="text-sand-dim">{expanded ? '−' : '+'}</span>
+                  <span className="font-display text-[16px] text-sand sm:text-xl">{item.q}</span>
+                  <span className="text-[#ff4d1a]">{expanded ? '−' : '+'}</span>
                 </button>
                 {expanded && <p className="pb-5 text-sm leading-relaxed text-sand-muted sm:text-[16px]">{item.a}</p>}
               </div>

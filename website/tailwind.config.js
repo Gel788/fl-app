@@ -34,8 +34,8 @@ export default {
         mono: ['"Manrope"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'display-xl': ['clamp(2.55rem, 3.6vw + 0.7rem, 4.35rem)', { lineHeight: '0.98', letterSpacing: '-0.045em' }],
-        'display-lg': ['clamp(2rem, 2.4vw + 1rem, 3.25rem)', { lineHeight: '1.08', letterSpacing: '-0.04em' }],
+        'display-xl': ['clamp(3.4rem, 11.2vw, 9.4rem)', { lineHeight: '0.86', letterSpacing: '-0.055em' }],
+        'display-lg': ['clamp(2.4rem, 5vw, 4.6rem)', { lineHeight: '0.96', letterSpacing: '-0.045em' }],
       },
       borderRadius: {
         card: '20px',

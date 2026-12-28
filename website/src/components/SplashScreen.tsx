@@ -3,11 +3,10 @@ import { useCallback, useEffect, useState } from 'react'
 import { INTRO_KEY, markIntroDone } from '../lib/intro'
 import { BRAND } from '../site'
 
-const letters = BRAND.split('')
-
 export function SplashScreen() {
   const reduce = useReducedMotion()
   const [phase, setPhase] = useState<'boot' | 'show' | 'done'>('boot')
+  const [count, setCount] = useState(0)
 
   useEffect(() => {
     const skipQuery = new URLSearchParams(window.location.search).get('nosplash') === '1'
@@ -24,8 +23,16 @@ export function SplashScreen() {
     }
     setPhase('show')
     document.body.style.overflow = 'hidden'
-    const id = window.setTimeout(() => setPhase('done'), 1200)
-    return () => window.clearTimeout(id)
+    const started = performance.now()
+    let raf = 0
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / 1400)
+      setCount(Math.round(t * 100))
+      if (t < 1) raf = requestAnimationFrame(tick)
+      else setPhase('done')
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
   }, [reduce])
 
   const dismiss = useCallback(() => setPhase('done'), [])
@@ -48,34 +55,26 @@ export function SplashScreen() {
           type="button"
           key="splash"
           aria-label="Пропустить заставку"
-          className="fixed inset-0 z-[500] flex cursor-pointer items-center justify-center bg-base"
+          className="fixed inset-0 z-[500] flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-[#07060a]"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           onClick={dismiss}
         >
-          <div className="text-center">
-            <div className="flex justify-center overflow-hidden">
-              {letters.map((letter, i) => (
-                <motion.span
-                  key={`${letter}-${i}`}
-                  className="font-display text-5xl font-medium tracking-tight text-sand sm:text-6xl"
-                  initial={{ y: '110%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  transition={{ delay: 0.07 * i, duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </div>
-            <motion.span
-              className="mx-auto mt-5 block h-px bg-white/70"
-              initial={{ width: 0 }}
-              animate={{ width: 72 }}
-              transition={{ delay: 0.42, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <p className="mt-5 text-xs text-sand-dim">Нажмите, чтобы пропустить</p>
-          </div>
+          <span
+            className="mars-poster pointer-events-none absolute opacity-90"
+            style={{ transform: `scale(${0.78 + count / 320})` }}
+          >
+            <img src="/brand/mars-color.webp" alt="" />
+          </span>
+          <p className="relative font-display text-sm tracking-[0.28em] text-[#ff4d1a]">{BRAND}</p>
+          <p className="relative mt-6 font-display text-[18vw] font-medium leading-none text-[#f6f1ea] sm:text-[9rem]">
+            {String(count).padStart(3, '0')}
+          </p>
+          <span className="relative mt-8 h-px w-40 overflow-hidden bg-white/10">
+            <span className="block h-full bg-[#ff4d1a]" style={{ width: `${count}%` }} />
+          </span>
+          <p className="relative mt-6 text-xs text-white/45">Нажмите, чтобы войти</p>
         </motion.button>
       )}
     </AnimatePresence>

@@ -8,10 +8,10 @@ export function ClientMarquee() {
   const row = [...names, ...names]
 
   return (
-    <div className="overflow-hidden border-y border-white/10 py-5" aria-label="Проекты студии">
+    <div className="overflow-hidden py-6" aria-label="Проекты студии">
       <div className={`flex w-max gap-10 ${reduce ? '' : 'marquee-track'}`}>
         {row.map((name, index) => (
-          <span key={`${name}-${index}`} className="shrink-0 text-sm text-sand-muted">
+          <span key={`${name}-${index}`} className="shrink-0 font-display text-2xl text-sand/70 sm:text-3xl">
             {name}
           </span>
         ))}

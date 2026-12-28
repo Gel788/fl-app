@@ -1,26 +1,15 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { INTRO_EVENT, introIsDone } from '../lib/intro'
-import { HeroField } from './HeroField'
-import { HeroPlanet } from './HeroPlanet'
 import { Magnetic } from './Magnetic'
-import { MarsBackdrop } from './MarsBackdrop'
 
-const lines = [
-  ['Продукты,', 'которые'],
-  ['держат', 'нагрузку', 'и'],
-  ['выглядят', 'точно.'],
-]
-
-const facts = ['Веб', 'iOS', 'Android', 'CRM']
+const lines = ['Продукты,', 'которые держат', 'нагрузку.']
+const cycle = ['сайты', 'CRM', 'приложения', 'кабинеты']
 
 export function Hero() {
   const reduce = useReducedMotion()
   const [ready, setReady] = useState(() => typeof document !== 'undefined' && introIsDone())
-  const px = useMotionValue(0)
-  const py = useMotionValue(0)
-  const x = useSpring(px, { stiffness: 80, damping: 20 })
-  const y = useSpring(py, { stiffness: 80, damping: 20 })
+  const [word, setWord] = useState(0)
 
   useEffect(() => {
     if (introIsDone()) setReady(true)
@@ -29,78 +18,62 @@ export function Hero() {
     return () => window.removeEventListener(INTRO_EVENT, onDone)
   }, [])
 
+  useEffect(() => {
+    if (reduce) return
+    const id = window.setInterval(() => setWord((value) => (value + 1) % cycle.length), 2200)
+    return () => window.clearInterval(id)
+  }, [reduce])
+
   return (
-    <section
-      id="hero"
-      className="relative min-h-[100dvh] overflow-hidden pt-28"
-      onPointerMove={(event) => {
-        if (reduce || event.pointerType !== 'mouse') return
-        const rect = event.currentTarget.getBoundingClientRect()
-        px.set(((event.clientX - rect.left) / rect.width - 0.5) * 12)
-        py.set(((event.clientY - rect.top) / rect.height - 0.5) * 8)
-      }}
-      onPointerLeave={() => {
-        px.set(0)
-        py.set(0)
-      }}
-    >
-      <MarsBackdrop />
-      <HeroField />
-      <div className="pointer-events-none absolute right-[-22%] top-[5.6rem] z-0 h-[168px] w-[168px] opacity-90 sm:right-[-6%] sm:top-28 sm:h-[280px] sm:w-[280px] lg:right-[-1%] lg:top-1/2 lg:h-[500px] lg:w-[500px] lg:-translate-y-[46%] lg:opacity-100">
-        <HeroPlanet />
-      </div>
-      <motion.div
-        style={reduce ? undefined : { x, y }}
-        className="relative z-10 mx-auto flex min-h-[calc(100dvh-7rem)] max-w-[1180px] flex-col justify-end px-5 pb-12 pt-10 sm:px-8"
-      >
+    <section id="hero" className="relative flex min-h-[100dvh] items-end overflow-hidden pb-16 pt-32">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(7_6_10_/_0.78)_0%,rgb(7_6_10_/_0.35)_42%,transparent_68%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#07060a] to-transparent md:hidden" />
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8">
         <motion.p
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: reduce ? 0.01 : 0.45 }}
-          className="mb-6 text-sm text-sand-muted"
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          className="mb-5 text-sm uppercase tracking-[0.22em] text-[#ff8a54]"
         >
           Студия веб и мобильных продуктов · Москва
         </motion.p>
 
-        <h1
-          aria-label="Продукты, которые держат нагрузку и выглядят точно."
-          className="max-w-none font-display text-display-xl font-medium text-sand lg:max-w-[46rem]"
-        >
-          {lines.map((line, lineIndex) => (
-            <span key={line.join(' ')} className="block overflow-hidden pb-1">
-              {line.map((word, wordIndex) => (
-                <span key={word} className="mr-[0.28em] inline-block overflow-hidden align-bottom">
-                  <motion.span
-                    className="inline-block"
-                    initial={reduce ? false : { y: '110%' }}
-                    animate={ready ? { y: '0%' } : { y: '110%' }}
-                    transition={{
-                      delay: reduce ? 0 : 0.08 + lineIndex * 0.12 + wordIndex * 0.05,
-                      duration: reduce ? 0.01 : 0.7,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {word}
-                  </motion.span>
-                </span>
-              ))}
+        <h1 aria-label="Продукты, которые держат нагрузку." className="max-w-[11ch] font-display text-display-xl font-medium text-sand [text-shadow:0_10px_40px_rgb(0_0_0_/_0.55)]">
+          {lines.map((line, index) => (
+            <span key={line} className="block overflow-hidden">
+              <motion.span
+                className="block"
+                initial={reduce ? false : { y: '110%' }}
+                animate={ready ? { y: '0%' } : { y: '110%' }}
+                transition={{ delay: reduce ? 0 : 0.08 + index * 0.1, duration: reduce ? 0.01 : 0.75, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {line}
+              </motion.span>
             </span>
           ))}
         </h1>
 
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-          transition={{ delay: reduce ? 0 : 0.45, duration: reduce ? 0.01 : 0.5 }}
-          className="mt-6 max-w-xl text-[16px] leading-relaxed text-sand-muted sm:text-lg"
-        >
-          GA-DEV проектирует сайты, CRM, кабинеты и приложения. Архитектура, скорость и спокойный интерфейс.
-        </motion.p>
+        <div className="mt-6 flex items-baseline gap-3 font-display text-2xl text-sand-muted sm:text-4xl">
+          <span>Делаем</span>
+          <span className="relative inline-flex h-[1.15em] min-w-[9ch] overflow-hidden text-[#ff4d1a]">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={cycle[word]}
+                className="[text-shadow:0_0_24px_rgb(255_77_26_/_0.55)]"
+                initial={reduce ? false : { y: '100%' }}
+                animate={{ y: '0%' }}
+                exit={reduce ? undefined : { y: '-100%' }}
+                transition={{ duration: 0.38 }}
+              >
+                {cycle[word]}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        </div>
 
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-          transition={{ delay: reduce ? 0 : 0.55, duration: reduce ? 0.01 : 0.5 }}
+          transition={{ delay: reduce ? 0 : 0.4, duration: 0.45 }}
           className="mt-8 flex flex-wrap gap-3"
         >
           <Magnetic>
@@ -115,20 +88,8 @@ export function Hero() {
           </Magnetic>
         </motion.div>
 
-        <motion.ul
-          initial={reduce ? false : { opacity: 0 }}
-          animate={ready ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ delay: reduce ? 0 : 0.7, duration: reduce ? 0.01 : 0.45 }}
-          className="mt-8 flex max-w-xl flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/10 pt-5 text-sm text-sand-muted"
-        >
-          {facts.map((fact, index) => (
-            <li key={fact} className="flex items-center gap-3">
-              {index > 0 && <span className="text-sand-dim" aria-hidden>·</span>}
-              <span>{fact}</span>
-            </li>
-          ))}
-        </motion.ul>
-      </motion.div>
+        <p className="mt-10 text-sm tracking-[0.18em] text-sand-muted">ВЕБ · IOS · ANDROID · CRM</p>
+      </div>
     </section>
   )
 }

@@ -1,5 +1,5 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { useRef } from 'react'
+import { motion } from 'framer-motion'
+import { useState } from 'react'
 
 const items = [
   { title: 'Веб-разработка', desc: 'Лендинги, кабинеты и SaaS на React, Vue и Node.js.', price: 'от $2,000' },
@@ -11,36 +11,42 @@ const items = [
 ]
 
 export function Services() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-  const reduce = useReducedMotion()
+  const [active, setActive] = useState(0)
 
   return (
-    <section id="services" ref={ref} className="relative scroll-mt-24 py-20 sm:py-28">
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm text-sand-muted">Услуги</p>
-            <h2 className="mt-3 font-display text-display-lg font-medium text-sand">От идеи до продакшена</h2>
-          </div>
-          <p className="max-w-xs text-sm leading-relaxed text-sand-muted">Цены — ориентир. Смету считаем после разбора задачи.</p>
-        </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, i) => (
-            <motion.article
-              key={item.title}
-              initial={{ opacity: 0, y: 14 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: reduce ? 0 : 0.04 * i, duration: reduce ? 0.01 : 0.4 }}
-              className="rounded-[20px] border border-white/10 bg-base-card p-6"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="font-display text-lg font-medium text-sand">{item.title}</h3>
-                <span className="shrink-0 text-xs text-sand-dim">{item.price}</span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-sand-muted">{item.desc}</p>
-            </motion.article>
-          ))}
+    <section id="services" className="relative scroll-mt-28 py-24 sm:py-32">
+      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8">
+        <p className="pointer-events-none absolute bottom-8 right-0 hidden max-w-[42%] text-right font-display text-[4.2vw] leading-[0.9] text-[#ff4d1a]/20 lg:block">
+          {items[active].title}
+        </p>
+        <p className="text-sm uppercase tracking-[0.22em] text-[#ff8a54]">Услуги</p>
+        <h2 className="mt-4 max-w-4xl font-display text-display-lg font-medium text-sand">От идеи до продакшена</h2>
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-sand-muted">Цены — ориентир. Смету считаем после разбора задачи.</p>
+
+        <div className="mt-12 border-t border-white/10">
+          {items.map((item, index) => {
+            const lit = active === index
+            return (
+              <motion.article
+                key={item.title}
+                onMouseEnter={() => setActive(index)}
+                initial={false}
+                animate={{ opacity: 1, y: 0 }}
+                className={`grid gap-3 border-b border-white/10 py-6 transition duration-300 md:grid-cols-[120px_1fr_auto] md:items-center ${
+                  lit ? 'bg-[linear-gradient(90deg,rgb(255_77_26_/_0.12),transparent_55%)]' : ''
+                }`}
+              >
+                <p className={`font-display text-5xl font-medium sm:text-6xl ${lit ? 'text-[#ff4d1a]' : 'text-white/25'}`}>
+                  {String(index + 1).padStart(2, '0')}
+                </p>
+                <div>
+                  <h3 className="font-display text-2xl font-medium text-sand sm:text-3xl">{item.title}</h3>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-sand [text-shadow:0_1px_12px_rgb(0_0_0_/_0.85)]">{item.desc}</p>
+                </div>
+                <p className="text-sm text-sand-muted">{item.price}</p>
+              </motion.article>
+            )
+          })}
         </div>
       </div>
     </section>

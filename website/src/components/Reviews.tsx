@@ -1,6 +1,3 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { useRef } from 'react'
-
 const outcomes = [
   {
     project: 'WeBench',
@@ -41,31 +38,18 @@ const outcomes = [
 ]
 
 export function Reviews() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-  const reduce = useReducedMotion()
-
   return (
-    <section id="reviews" ref={ref} className="relative scroll-mt-24 border-y border-white/10 py-20 sm:py-28">
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} className="max-w-2xl">
-          <p className="text-sm text-sand-muted">Результаты</p>
-          <h2 className="mt-3 font-display text-display-lg font-medium text-sand">Цифры из материалов кейсов</h2>
-        </motion.div>
-
-        <div className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {outcomes.map((item, i) => (
-            <motion.blockquote
-              key={item.project}
-              initial={{ opacity: 0, y: 14 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: reduce ? 0 : 0.04 * i, duration: reduce ? 0.01 : 0.4 }}
-              className="flex h-full flex-col rounded-[20px] border border-white/10 bg-base-card p-6"
-            >
-              <p className="font-display text-[16px] font-medium text-sand">{item.project}</p>
+    <section id="reviews" className="relative scroll-mt-28 py-24 sm:py-32">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <p className="text-sm uppercase tracking-[0.22em] text-[#ff8a54]">Результаты</p>
+        <h2 className="mt-4 max-w-3xl font-display text-display-lg font-medium text-sand">Цифры из материалов кейсов</h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {outcomes.map((item) => (
+            <blockquote key={item.project} className="glass-panel flex h-full flex-col rounded-[24px] p-6">
+              <p className="font-display text-lg font-medium text-sand">{item.project}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-sand-muted">{item.quote}</p>
               <footer className="mt-5 text-xs text-sand-dim">{item.source}</footer>
-            </motion.blockquote>
+            </blockquote>
           ))}
         </div>
       </div>
